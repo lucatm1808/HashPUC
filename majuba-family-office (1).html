@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Majuba Family Office</title>
+<style>
+  /* Tema: troque estas cores para outro gestor. */
+  :root { --bg:#08140f; --ink:#efe9dc; --mut:#a9b4a6; --gold:#c9a45c; --moss:#4f7a5c; --line:#1f3328;
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif; --sans:"Segoe UI",system-ui,sans-serif; color-scheme:dark; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { background:var(--bg); color:var(--ink); font-family:var(--sans); }
+  html { scroll-behavior:smooth; }
+  body { overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+
+  /* ---- simbolo: gota de orvalho sobre uma folha, traço fino ---- */
+  .mk { display:block; color:var(--gold); }
+  .mk svg { width:100%; height:100%; display:block; overflow:visible; }
+  .draw .d { stroke-dasharray:1; stroke-dashoffset:1; animation:draw 1.6s .2s cubic-bezier(.6,0,.2,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+  @keyframes rise { from { opacity:0; transform:translateY(28px); filter:blur(6px); } to { opacity:1; transform:none; filter:none; } }
+  @keyframes fade { from { opacity:0; } to { opacity:1; } }
+  @keyframes nudge { 0%, 100% { translate:0 -2px; } 50% { translate:0 3px; } }
+
+  /* ---- abertura: cortina dividida em duas metades ---- */
+  #intro { position:fixed; inset:0; z-index:50; }
+  #intro.open { pointer-events:none; }
+  #intro .panel { position:absolute; left:0; right:0; height:50%; background:#050e0a; transition:transform 1.1s cubic-bezier(.77,0,.18,1); }
+  #intro .top { top:0; border-bottom:1px solid var(--line); }
+  #intro .bot { bottom:0; border-top:1px solid var(--line); }
+  #intro.open .top { transform:translateY(-100%); }
+  #intro.open .bot { transform:translateY(100%); }
+  #intro .logo { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:18px; transition:opacity .5s; }
+  #intro.open .logo { opacity:0; }
+  #intro .logo .mk { width:min(24vh,170px); height:min(24vh,170px); }
+  #intro .logo small { font-size:12px; letter-spacing:.34em; text-transform:uppercase; color:var(--gold); animation:fade .9s .6s both; }
+
+  /* ---- cabeçalho: a marca encolhe o nome ao rolar; fica só o símbolo ---- */
+  #bar { position:fixed; inset:0 0 auto 0; height:64px; z-index:20; display:flex; align-items:center; padding:0 clamp(16px,3vw,40px);
+    border-bottom:1px solid transparent; transition:border-color .4s, background .4s; }
+  #bar.on { border-color:var(--line); background:rgba(8,20,15,.8); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  #dock { display:flex; align-items:center; gap:.45em; font-size:17px; white-space:nowrap; opacity:0; transition:opacity .6s; }
+  body.ready #dock { opacity:1; }
+  #dock .mk { width:1.7em; height:1.7em; flex:none; }
+  #dock .mk svg { stroke-width:4; }
+  #dock .nm { display:inline-block; overflow:hidden; max-width:260px; font-family:var(--serif); font-weight:600; letter-spacing:.02em; transition:max-width .6s cubic-bezier(.6,0,.2,1), opacity .4s; }
+  #dock .nm i { font-style:normal; font-weight:400; color:var(--mut); }
+  body.slim #dock .nm { max-width:0; opacity:0; }
+
+  /* ---- trilho lateral: pontos à direita, rótulo ao passar o cursor, linha de progresso ---- */
+  #rail { position:fixed; right:clamp(14px,2.4vw,34px); top:50%; translate:0 -50%; z-index:25; display:flex; flex-direction:column; align-items:flex-end; gap:26px; }
+  #rail::before { content:""; position:absolute; right:4px; top:5px; bottom:5px; width:1px; background:var(--line); }
+  #fill { position:absolute; right:4px; top:5px; width:1px; height:0; background:var(--gold); }
+  #rail a { position:relative; display:flex; align-items:center; gap:14px; outline:none; }
+  .lb { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); white-space:nowrap; opacity:0; translate:10px 0;
+    transition:opacity .3s, translate .4s cubic-bezier(.2,.8,.2,1), color .3s; }
+  #rail a:hover .lb, #rail a:focus-visible .lb, #rail a.act .lb { opacity:1; translate:0 0; }
+  #rail a.act .lb { color:var(--ink); }
+  .dt { position:relative; z-index:1; width:10px; height:10px; flex:none; border-radius:50%; background:var(--bg); border:1px solid var(--mut); transition:all .35s; }
+  #rail a.act .dt { background:var(--gold); border-color:var(--gold); box-shadow:0 0 0 5px rgba(201,164,92,.16); }
+  #rail a:focus-visible .dt { outline:2px solid var(--ink); outline-offset:3px; }
+  @media (max-width:720px) { .lb { display:none; } }
+
+  /* ---- fundo fixo: manchas de luz em aurora + símbolo grande, sempre atrás do conteúdo ---- */
+  #fx { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .blob { position:absolute; border-radius:50%; filter:blur(80px); opacity:.55; will-change:transform; }
+  .b1 { width:62vw; height:62vw; left:-20vw; top:-24vw; background:radial-gradient(circle, rgba(201,164,92,.38), transparent 65%); animation:f1 24s ease-in-out infinite alternate; }
+  .b2 { width:58vw; height:58vw; right:-18vw; top:18vh; background:radial-gradient(circle, rgba(79,122,92,.55), transparent 65%); animation:f2 28s ease-in-out infinite alternate; }
+  .b3 { width:48vw; height:48vw; left:22vw; bottom:-26vw; background:radial-gradient(circle, rgba(38,92,72,.6), transparent 65%); animation:f3 20s ease-in-out infinite alternate; }
+  @keyframes f1 { to { transform:translate(16vw,8vh) scale(1.12); } }
+  @keyframes f2 { to { transform:translate(-14vw,10vh) scale(.92); } }
+  @keyframes f3 { to { transform:translate(10vw,-12vh) scale(1.2); } }
+  #mkB { position:absolute; left:-10vw; bottom:-12vh; width:52vw; height:52vw; color:var(--gold); opacity:.08; }
+  #mkB svg { stroke-width:.5; }
+
+  main { position:relative; z-index:2; }
+  .eye { font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); }
+  h2 { font-family:var(--serif); font-weight:500; font-size:clamp(32px,4.6vw,60px); line-height:1.1; letter-spacing:-.01em; }
+  .lead { margin-top:14px; max-width:620px; color:var(--mut); line-height:1.6; }
+  .sec { padding:14vh clamp(20px,6vw,90px); }
+  .rv { will-change:opacity, transform; }
+  .glass { border:1px solid rgba(201,164,92,.2); border-radius:18px; background:linear-gradient(160deg, rgba(239,233,220,.08), rgba(239,233,220,.015));
+    backdrop-filter:blur(14px) saturate(120%); -webkit-backdrop-filter:blur(14px) saturate(120%); box-shadow:0 30px 60px -36px rgba(0,0,0,.8); }
+
+  /* ---- primeira tela: nome e símbolo; a cortina já abriu ---- */
+  #top { position:relative; height:100vh; min-height:520px; display:grid; place-items:center; text-align:center; padding:0 24px; }
+  .heroBox { display:grid; justify-items:center; gap:16px; }
+  .heroBox > * { opacity:0; }
+  body.ready .heroBox > * { animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards; }
+  body.ready .heroBox > :nth-child(2) { animation-delay:.15s; }
+  body.ready .heroBox > :nth-child(3) { animation-delay:.3s; }
+  #heroMk { width:min(20vh,150px); height:min(20vh,150px); }
+  #heroMk svg { stroke-width:1.6; }
+  .heroBox h1 { font-family:var(--serif); font-weight:500; font-size:clamp(56px,10vw,136px); line-height:1; letter-spacing:.01em; }
+  .heroBox .tag { font-size:clamp(11px,1.2vw,14px); letter-spacing:.42em; text-transform:uppercase; color:var(--gold); }
+  #next { position:absolute; left:50%; bottom:28px; translate:-50% 0; width:46px; height:46px; display:grid; place-items:center; border-radius:50%;
+    border:1px solid rgba(201,164,92,.5); background:rgba(8,20,15,.55); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    opacity:0; transition:border-color .3s, background .3s; }
+  body.ready #next { animation:fade 1s 1.4s forwards; }
+  #next:hover { border-color:var(--gold); background:rgba(201,164,92,.14); }
+  #next svg { width:18px; height:18px; animation:nudge 1.8s ease-in-out infinite; }
+
+  /* ---- sobre: lema grande; as palavras acendem com a rolagem ---- */
+  #zona { position:relative; height:240vh; }
+  #palco { position:sticky; top:0; height:100vh; display:grid; place-content:center; justify-items:center; text-align:center; padding:0 clamp(20px,6vw,90px); }
+  #palco .eye { margin-bottom:26px; }
+  #motto { font-family:var(--serif); font-weight:500; font-size:clamp(34px,5.6vw,84px); line-height:1.12; max-width:18ch; }
+  #motto .w { opacity:.14; }
+  .sobreBox { max-width:640px; margin:0 auto; padding:4vh clamp(20px,6vw,90px) 16vh; text-align:center; }
+  .sobreBox > p { color:var(--mut); font-size:clamp(15px,1.3vw,18px); line-height:1.7; }
+  .founder { margin:56px auto 0; max-width:400px; padding:30px; display:grid; justify-items:center; gap:10px; }
+  .avatar { width:76px; height:76px; border-radius:50%; display:grid; place-items:center; border:1px solid var(--gold); font-family:var(--serif); font-size:24px; color:var(--gold);
+    background:radial-gradient(circle, rgba(201,164,92,.16), transparent 70%); }
+  .founder b { font-family:var(--serif); font-weight:600; font-size:21px; }
+  .role { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); }
+  .founder q { margin-top:10px; font-family:var(--serif); font-style:italic; font-size:18px; line-height:1.45; }
+
+  /* ---- fundo: nome, objetivo e cartão de patrimônio ---- */
+  .fund { display:grid; grid-template-columns:1.4fr 1fr; gap:clamp(24px,5vw,80px); align-items:end; }
+  .fund h2 { margin-top:12px; }
+  .aum { padding:26px 28px; }
+  .aum .eye { margin-bottom:14px; }
+  .aum b { display:block; font-family:var(--serif); font-weight:500; font-size:clamp(40px,5vw,68px); line-height:1; white-space:nowrap; }
+  .aum span { display:block; margin-top:12px; color:var(--mut); font-size:14px; }
+
+  /* ---- alocação: mapa de árvore, colunas = famílias, área = peso ---- */
+  .tm { margin-top:clamp(40px,8vh,80px); display:flex; gap:6px; height:clamp(360px,54vh,520px); }
+  .col { display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .cell { position:relative; min-height:0; border-radius:14px; padding:14px 16px; overflow:hidden; background:var(--c); color:#08140f;
+    display:flex; flex-direction:column; justify-content:space-between; outline:none;
+    opacity:0; transform:scale(.9); transition:opacity .7s calc(var(--i) * .1s), transform .8s calc(var(--i) * .1s) cubic-bezier(.2,.8,.2,1), filter .3s; }
+  .tm.play .cell { opacity:1; transform:none; }
+  .tm.dim .cell:not(.on) { filter:brightness(.42) saturate(.5); }
+  .cell:focus-visible { box-shadow:0 0 0 2px var(--ink); }
+  .cell small { font-size:12px; font-weight:600; letter-spacing:.04em; line-height:1.25; }
+  .cell b { font-family:var(--serif); font-weight:600; font-size:clamp(18px,2.2vw,30px); line-height:1; }
+  .cell span { display:block; margin-top:4px; font-size:12px; opacity:.8; }
+
+  /* ---- cliente: ficha e frase ---- */
+  .case { margin-top:48px; display:grid; grid-template-columns:minmax(260px,360px) 1fr; gap:clamp(20px,4vw,56px); align-items:start; }
+  .idcard { padding:26px; }
+  .idcard .avatar { width:88px; height:88px; font-size:34px; }
+  .cname { display:block; margin-top:18px; font-family:var(--serif); font-weight:500; font-size:30px; }
+  .meta { display:block; margin-top:6px; color:var(--mut); font-size:13px; line-height:1.5; }
+  .story { margin-top:16px; color:var(--mut); line-height:1.6; font-size:15px; }
+  .quoteCard { margin:0; padding:26px; font-family:var(--serif); font-style:italic; font-size:clamp(20px,2.2vw,28px); line-height:1.3; }
+  .quoteCard footer { margin-top:14px; font-family:var(--sans); font-style:normal; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); }
+
+  @media (max-width:900px) { .fund, .case { grid-template-columns:1fr; } }
+  @media (max-width:640px) {
+    .tm { flex-direction:column; height:auto; }
+    .col { flex:none !important; }
+    .cell { flex:none !important; min-height:96px; }
+  }
+
+  /* ---- movimento reduzido: sem animação, tudo visível ---- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    html { scroll-behavior:auto; }
+    .draw .d { stroke-dasharray:none; stroke-dashoffset:0; }
+    .heroBox > *, #next { opacity:1 !important; }
+    .cell { opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <div class="panel top"></div><div class="panel bot"></div>
+  <div class="logo draw"><span class="mk" id="introMk"></span><small id="introTxt"></small></div>
+</div>
+
+<header id="bar">
+  <a id="dock" href="#top"><span class="mk"></span><span class="nm" id="navName"></span></a>
+</header>
+
+<nav id="rail" aria-label="Seções">
+  <span id="fill" aria-hidden="true"></span>
+  <a href="#sobre"><span class="lb">Sobre</span><span class="dt"></span></a>
+  <a href="#alocacao"><span class="lb">Alocação</span><span class="dt"></span></a>
+  <a href="#perfil"><span class="lb">Cliente</span><span class="dt"></span></a>
+</nav>
+
+<div id="fx" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="mkB" class="mk"></div></div>
+
+<main>
+  <section id="top">
+    <div class="heroBox"><div id="heroMk" class="mk"></div><h1 id="heroName"></h1><p class="tag" id="heroTag"></p></div>
+    <button id="next" type="button" aria-label="Próxima seção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+  </section>
+
+  <section id="sobre">
+    <div id="zona"><div id="palco"><p class="eye">Sobre nós</p><h2 id="motto"></h2></div></div>
+    <div class="sobreBox rv">
+      <p id="aboutSub"></p>
+      <aside class="founder glass"><span class="avatar" id="fPic"></span><b id="fName"></b><span class="role" id="fRole"></span><q id="fQuote"></q></aside>
+    </div>
+  </section>
+
+  <section class="sec" id="alocacao">
+    <header class="fund rv">
+      <div><p class="eye">Fundo</p><h2 id="fname"></h2><p class="lead" id="fgoal"></p></div>
+      <div class="aum glass"><p class="eye">Patrimônio alocado</p><b id="aum">R$ 0,0 bi</b><span id="fdate"></span></div>
+    </header>
+    <div class="tm" id="tm" aria-label="Alocação por classe de ativos"></div>
+  </section>
+
+  <section class="sec" id="perfil">
+    <h2 class="rv">Cliente</h2>
+    <p class="lead rv">Para quem cuidamos deste patrimônio.</p>
+    <div class="case">
+      <aside class="idcard glass rv">
+        <span class="avatar" id="cAv"></span>
+        <b class="cname" id="cName"></b>
+        <span class="meta" id="cMeta"></span>
+        <p class="story" id="cStory"></p>
+      </aside>
+      <blockquote class="quoteCard glass rv"><p id="cQuote"></p><footer id="cFoot"></footer></blockquote>
+    </div>
+  </section>
+</main>
+
+<script>
+// Conteúdo do gestor: edite aqui para criar outra página.
+const CFG = { word: 'MAJUBA', first: 'Majuba', last: 'Family Office', sub: 'Family Office', title: 'Majuba Family Office',
+  motto: 'O patrimônio de uma família é uma conversa entre gerações.',
+  aboutSub: 'Há mais de 25 anos, o Majuba cuida do patrimônio de famílias empresárias, reunindo gestão de investimentos, planejamento sucessório e uma relação de confiança que atravessa gerações.',
+  founder: { name: 'Jeremie Corcos', role: 'Sócio-fundador', quote: 'Patrimônio se constrói devagar e se perde rápido; por isso decidimos com calma.' } };
+
+// Fundo e alocação (valores em R$ milhões). Os pesos somam 100.
+const FUND = { name: 'Majuba Patrimônio Multimercado', aum: 2456.0, date: '10 de outubro de 2026',
+  goal: 'Preservar e fazer crescer o patrimônio das famílias com disciplina, equilibrando proteção contra a inflação, geração de renda e exposição controlada a ativos de risco.' };
+const DATA = [
+  { n: 'Renda Fixa (Pós-fixada)', g: 'Renda fixa e proteção', p: 24.9, c: '#c9a45c' },
+  { n: 'Inflação', g: 'Renda fixa e proteção', p: 24.7, c: '#e6d6ad' },
+  { n: 'Ibovespa', g: 'Renda variável', p: 16.6, c: '#8fb39a' },
+  { n: 'Multimercado (IHFA)', g: 'Alternativos', p: 9.7, c: '#6f9a7e' },
+  { n: 'Fundo Imobiliário', g: 'Alternativos', p: 3.8, c: '#d9e5dc' },
+  { n: 'Commodities', g: 'Alternativos', p: 4.6, c: '#a57d3c' },
+  { n: 'Renda Variável Global', g: 'Renda variável', p: 12.9, c: '#b7d0bd' },
+  { n: 'Cripto (NCI)', g: 'Cripto', p: 2.8, c: '#9fb4d6' },
+];
+// Ficha do cliente (fictícia).
+const CLIENT = { name: 'Marcelo Sampaio', meta: '45 anos · Empreendedor do mercado financeiro · Rio de Janeiro',
+  story: 'Fez carreira no mercado financeiro antes de fundar uma gestora com dois sócios. Curioso por tecnologia, gosta de entender o que existe por trás de cada investimento e pensa o patrimônio da família em décadas, não em trimestres.',
+  quote: 'Toda grande mudança parece arriscada até virar óbvia.' };
+
+console.assert(Math.abs(DATA.reduce((s, d) => s + d.p, 0) - 100) < 1e-9, 'allocation must sum to 100');
+
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MARK = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path class="d" pathLength="1" d="M24 88 C20 56 40 34 84 14 C86 58 66 84 24 88 Z"/>' +
+  '<path class="d" pathLength="1" d="M24 88 L58 48"/>' +
+  '<path class="d" pathLength="1" d="M38 14 C38 14 27 27 27 36 A11 11 0 0 0 49 36 C49 27 38 14 38 14 Z"/></svg>';
+const initials = (n) => n.split(' ').map((w) => w[0]).join('');
+const pct = (p) => String(p).replace('.', ',') + '%';
+const mi = (p) => 'R$ ' + String(+(p * FUND.aum / 100).toFixed(1)).replace('.', ',') + ' mi';
+const bi = (v) => 'R$ ' + (v / 1000).toFixed(2).replace('.', ',') + ' bi';
+
+document.title = CFG.title;
+$$('.mk').forEach((el) => (el.innerHTML = MARK));
+$('#navName').innerHTML = `${CFG.first} <i>${CFG.last}</i>`;
+$('#introTxt').textContent = CFG.title;
+$('#heroName').textContent = CFG.first;
+$('#heroTag').textContent = CFG.sub;
+$('#motto').innerHTML = CFG.motto.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
+$('#aboutSub').textContent = CFG.aboutSub;
+$('#fName').textContent = CFG.founder.name;
+$('#fRole').textContent = CFG.founder.role;
+$('#fQuote').textContent = CFG.founder.quote;  // <q> already adds the quote marks
+$('#fPic').textContent = initials(CFG.founder.name);
+
+$('#fname').textContent = FUND.name;
+$('#fgoal').textContent = FUND.goal;
+$('#fdate').textContent = 'Posição em ' + FUND.date;
+$('#aum').textContent = bi(0);
+
+$('#cAv').textContent = initials(CLIENT.name);
+$('#cName').textContent = CLIENT.name;
+$('#cMeta').textContent = CLIENT.meta;
+$('#cStory').textContent = CLIENT.story;
+$('#cQuote').textContent = '“' + CLIENT.quote + '”';
+$('#cFoot').textContent = CLIENT.name;
+
+// Treemap: uma coluna por família; cada bloco tem a área do peso da classe.
+const tm = $('#tm');
+const grupos = new Map();
+DATA.forEach((d, i) => { if (!grupos.has(d.g)) grupos.set(d.g, []); grupos.get(d.g).push({ d, i }); });
+let idx = 0;
+tm.innerHTML = [...grupos.values()].map((itens) => {
+  const soma = itens.reduce((s, { d }) => s + d.p, 0);
+  return `<div class="col" style="flex:${soma}">` + itens.map(({ d, i }) =>
+    `<div class="cell" tabindex="0" data-k="${i}" style="--i:${idx++};--c:${d.c};flex:${d.p}"><small>${d.n}</small><div><b>${pct(d.p)}</b><span>${mi(d.p)}</span></div></div>`
+  ).join('') + '</div>';
+}).join('');
+function marcar(k) {
+  tm.classList.toggle('dim', k !== null);
+  tm.querySelectorAll('[data-k]').forEach((el) => el.classList.toggle('on', k !== null && +el.dataset.k === k));
+}
+tm.querySelectorAll('[data-k]').forEach((el) => {
+  const k = +el.dataset.k;
+  el.addEventListener('mouseenter', () => marcar(k));
+  el.addEventListener('mouseleave', () => marcar(null));
+  el.addEventListener('focus', () => marcar(k));
+  el.addEventListener('blur', () => marcar(null));
+});
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) tm.classList.add('play');
+  else tm.classList.remove('play');
+}, { threshold: .25 }).observe(tm);
+
+// Patrimônio: conta de 0 até R$ 2,0 bi ao entrar na tela.
+const aumEl = $('#aum');
+let counted = false;
+new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) { counted = false; return; }
+  if (counted) return; counted = true;
+  if (RM) { aumEl.textContent = bi(FUND.aum); return; }
+  const t0 = performance.now();
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / 1400);
+    aumEl.textContent = bi(FUND.aum * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}, { threshold: .5 }).observe($('.aum'));
+
+// Trilho: rolagem suave e seção ativa.
+const links = $$('#rail a');
+const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+  if (en.isIntersecting) links.forEach((a) => a.classList.toggle('act', a.getAttribute('href') === '#' + en.target.id));
+}), { rootMargin: '-45% 0px -45% 0px' });
+links.forEach((a) => io.observe(document.querySelector(a.getAttribute('href'))));
+$('#next').addEventListener('click', () => $('#sobre').scrollIntoView({ behavior: 'smooth' }));
+
+// Abertura: as metades se afastam e revelam a página.
+setTimeout(() => { $('#intro').classList.add('open'); document.body.classList.add('ready'); }, RM ? 0 : 2600);
+
+// Rolagem: cabeçalho, nome que encolhe, trilho, palavras do lema e revelação dos blocos.
+const bar = $('#bar'), fill = $('#fill'), rail = $('#rail'), zona = $('#zona');
+const rvs = $$('.rv'), words = $$('#motto .w');
+function fx(el, vh) {
+  const r = el.getBoundingClientRect(), c = (r.top + r.height / 2) / vh;
+  const tin = clamp((.96 - r.top / vh) / .3);
+  el.style.opacity = Math.min(tin, clamp(c / .35));
+  el.style.transform = `translateY(${(1 - tin) * 40}px)`;
+}
+let raf = 0;
+function paint() {
+  raf = 0;
+  const y = scrollY, vh = innerHeight;
+  bar.classList.toggle('on', y > 20);
+  document.body.classList.toggle('slim', y > 60);
+  const max = Math.max(1, document.documentElement.scrollHeight - vh);
+  fill.style.height = clamp(y / max) * (rail.offsetHeight - 10) + 'px';
+  const p = clamp(-zona.getBoundingClientRect().top / (zona.offsetHeight - vh)), n = words.length;
+  words.forEach((w, i) => { w.style.opacity = RM ? 1 : .14 + .86 * clamp((p - (i / n) * .8) / .2); });
+  if (!RM) rvs.forEach((el) => fx(el, vh));
+}
+const schedule = () => { if (!raf) raf = requestAnimationFrame(paint); };
+addEventListener('scroll', schedule, { passive: true });
+addEventListener('resize', schedule);
+paint();
+</script>
+</body>
+</html>

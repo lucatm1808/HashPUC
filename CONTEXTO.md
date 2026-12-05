@@ -9,8 +9,10 @@ Grupo da PUC no desafio da Hashdex (gestora de cripto: ETFs HASH11, BITH11 etc.)
 Nosso "cliente" é um gestor fictício, o **Majuba Family Office**, e a tese é avaliar
 a inclusão de cripto, via **NCI (Nasdaq CME Crypto Index, base do HASH11)**, na carteira dele.
 
-**Data de corte: no case 2 simulamos estar em 31/07/2025.** Não use nenhum dado posterior a essa data
-(nem nos slides, nem nas análises). O material da fase 1 (`referencias/`) tem dados até nov/2026: só reaproveite a ideia.
+**Datas de corte por etapa.** No case 2 simulamos estar em 31/07/2025 (dados até essa data). **Na etapa atual
+(etapa 3) estamos em 10/10/2026**, 14 meses depois da alocação: use dados até 10/10/2026 e nada posterior.
+O material da fase 1 (`referencias/`, Hashathon) tem dados até nov/2026: na etapa 3 dá para usar o que for até 10/10/2026.
+Veja a seção "Etapa 3" abaixo.
 
 ## Cliente: Majuba Family Office (fonte: `majuba-family-office.html`)
 
@@ -185,6 +187,48 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   8 Ibovespa, 9 Ganha em 5 de 6 anos, 10 Recomendação para o comitê. O slide de Contato saiu do deck.
   Ao mexer no deck, confira a lista de slides antes (há edição simultânea).
 
+## Etapa 3: HASH11 na carteira 14 meses depois (data de corte 10/10/2026)
+
+- **Situação:** a alocação de 31/07/2025 (5 p.p. do Ibovespa para o HASH11, R$ 100 mi de R$ 2,0 bi) foi feita. Até 10/10/2026
+  o NCI caiu −29,8% (drawdown máximo de −57,1% entre o pico de 06/10/2025 e o fundo de 30/06/2026; +43% desde o fundo) e o
+  Ibovespa subiu +57,9%. A posição vale ~R$ 70 mi, 2,8% do fundo. A apresentação é para o **conselho do Majuba** em 10/10/2026:
+  explicar a queda e mostrar por que manter o HASH11. Desta vez o grupo **vai apresentar**.
+- **Dados novos (na raiz do repositório):** `precos (1).csv` (01/08/2025 a 10/10/2026, mesmas colunas do `precos.csv`) e
+  `majuba-family-office (1).html` (posição em 10/10/2026: patrimônio R$ 2.456 mi; Renda Fixa 24,9%, Inflação 24,7%,
+  Ibovespa 16,6%, IHFA 9,7%, FII 3,8%, Commodities 4,6%, RV Global 12,9%, Cripto 2,8%).
+- **Material da Hashdex desta etapa:** infográfico "Do Topo à Volatilidade: 14 Meses de Cripto em 23 Eventos" (foto enviada pelo
+  grupo; eventos de 22/08/2025 a 16/09/2026, NCI −32,37% de 30/07/2025 a 10/10/2026), bom para o slide 3; e o Market Pulse T3'26
+  (`referencias/`, dados até 30/09/2026), que agora pode ser usado inteiro.
+- **Plano do deck (feito pelo Rodrigo), 9 slides:** 1 Resumo (o fundo rendeu +22,8% contra +17,6% do CDI); 2 O que aconteceu
+  (com e sem a alocação: retorno +27,3% sem cripto e +22,8% com, volatilidade 5,85% e 5,80%, drawdown −3,44% e −3,23%,
+  custo de oportunidade de R$ 89 mi, sem rebalanceamento); 3 Por que caiu (eventos de curto prazo); 4 Fundamentos intactos;
+  5 Instituições não saíram (Strategy e fluxo dos ETFs); 6 Long term holders; 7 Ciclos e volatilidade (dizer "historicamente
+  se recuperou", nunca "sempre volta"); 8 Risco sob controle (estresse: NCI −50% custa ~−1,4% do fundo; regra de rebalanceamento);
+  9 Recomendação (manter o HASH11, prazo e gatilhos para reavaliar).
+- **Deck:** `HASHPUC_APP_FINAL.pptx` no OneDrive (fora do repositório), template novo nas cores do Majuba (verde-escuro `#183D2E`,
+  dourado `#C9A45C`, creme `#F6F2EA`, texto secundário `#5E6B62`), Calibri em tudo. Layouts de conteúdo "Conteúdo – estilo DI1"
+  (título, subtítulo, navegação de seções, fontes) e "(2 gráficos)"; o slide "Elementos do template" tem as peças para copiar
+  (numeração de painel, cartão de KPI, chips, citação, cores). Em 05/12/2026: 1 capa, 2–3 divisórias de exemplo, 4–5 conteúdo
+  de exemplo, 6 **Fundamentos intactos**, 7 Elementos do template, 8 Obrigado. Há edição simultânea: liste os slides antes de mexer.
+- **Slide 4, Fundamentos intactos** (`apresentacao/etapa3/slide04_fundamentos_intactos.pptx`, com notas): "O preço caiu, mas os
+  fundamentos da tese seguem de pé". Quatro pilares, cada um com um número de 31/07/2025 → 10/10/2026 e um status:
+  - **Oferta escassa (intacta):** hashrate (média de 7 dias) 895 → 988 EH/s (+10%) com o BTC de US$ 117,8 mil para US$ 82,6 mil
+    (−30%); 19,90 → 20,10 mi de BTC emitidos (o 20º milhão saiu em mar/2026); emissão de 0,8% ao ano, 0,4% depois de 2028.
+    Fonte: blockchain.com. O hashrate chegou a 826 EH/s no fim de jan/2026.
+  - **Adoção (avançou):** a Vanguard liberou ETFs de cripto para 50 mi de clientes (02/12/2025); o Bank of America passou a
+    recomendar 1% a 4% em cripto (05/01/2026). Os 2,8% do Majuba estão nessa faixa.
+  - **Reserva de valor (em teste):** a correlação de 90 dias do BTC com o ouro foi de 0,03 para 0,54 e passou a do Nasdaq 100
+    (0,40) desde ago/2026 (dados do deck do Hashathon; Market Pulse p. 14). Governos guardam ~598 mil BTC (p. 22). Ponto de
+    atenção, dito no slide: o ouro subiu 27% (US$ 3.291 → 4.194) e o BTC foi de 10% para 5,7% do valor do ouro.
+  - **Regulação (avançou):** SEC e CFTC classificaram BTC e ETH como commodities digitais (17/03/2026); regras do BC (Resoluções
+    519 a 521) em vigor desde 02/02/2026; regra geral da SEC para ETFs de cripto (17/09/2025). Pendente: CLARITY adiado no
+    plenário do Senado (49 de 60 votos em 15/09/2026; recomeça do zero se não passar até jan/2027).
+  - Navegação proposta para o deck: "O que aconteceu | Por que manter | Recomendação" (a combinar com o grupo).
+- **Dicas técnicas:** "Salvar uma Cópia" no PowerPoint para Mac troca a janela aberta para a cópia local; reabra o original pelo
+  Abrir Recentes. Para levar um slide ao deck: abrir o .pptx, `copy object` do slide, fechar a origem, `activate`, `go to slide`
+  e `paste object` (o slide entra depois do slide indicado). Os layouts do template têm caminhos locais no texto alternativo
+  das imagens; a cópia no repositório já foi limpa.
+
 ## Material de referência (`referencias/`, vindo da fase anterior do desafio)
 
 - `Market-Pulse-Q326-BR.pdf` (Hashdex, 43 p., dados até 30/09/2026) e `notas-market-pulse-q326.md` (pontos com página).
@@ -231,8 +275,14 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: slide "por que tirar do Ibovespa" (contribuição de risco antes e depois e custo de tirar de outra classe).
 - 05/12/2026: tabela de covariância com a carteira (antes e depois) no slide do Ibovespa; script `analise/contribuicao_risco.py`.
 - 05/12/2026: capa de transição "Como alocar na carteira" (treemap com 5 p.p. do Ibovespa no NCI), inserida como slide 6 do deck.
+- 05/12/2026: início da etapa 3 (data de corte 10/10/2026): slide 4 "Fundamentos intactos" no template novo, inserido no
+  `HASHPUC_APP_FINAL` (posição 6, antes de "Elementos do template").
 
 ## Próximos passos possíveis
+
+- Etapa 3: fazer os slides 1–3 e 5–9 do plano do Rodrigo, com dados até 10/10/2026 (pendências dele: catalisadores da queda,
+  Strategy e fluxo dos ETFs, long term holders, ciclos anteriores, regra de rebalanceamento e cenário de estresse).
+- Etapa 3: combinar os nomes das seções da navegação e pôr o slide 4 na posição final quando o deck tiver os demais.
 
 - Decidir com o grupo entre dados em USD (CSV) ou R$ (PTAX) para a apresentação.
 - Fazer os slides 1 (capa) e 2 (Bitcoin) e os seguintes no mesmo padrão, com dados até 31/07/2025.

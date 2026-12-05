@@ -28,7 +28,9 @@ e acesse http://localhost:8765. Para regerar os dados a partir de `precos.csv`: 
 | `analise/filtros_cenarios_nci.xlsx` | Os cenários filtrados por Sharpe, retorno, volatilidade, drawdown e equilíbrio, com correlação |
 | `analise/*.py` | Scripts que geram a planilha (`cenarios_nci.py`, depois `gerar_planilha.py` e `filtrar_cenarios.py`); `contribuicao_risco.py` imprime a covariância e a contribuição de risco |
 | `referencias/` | Deck da fase 1, Market Pulse T3'26 da Hashdex e estudo sobre BTC como reserva de valor |
+| `precos (1).csv` / `majuba-family-office (1).html` | Etapa 3: preços de 01/08/2025 a 10/10/2026 e a posição do fundo em 10/10/2026 |
 | `apresentacao/` | Slides do case 2 (no template atual, dados até 31/07/2025) |
+| `apresentacao/etapa3/` | Slides da etapa 3 (template verde e dourado do Majuba, dados até 10/10/2026) |
 | `Hashdex_Template.pptx` | Template de slides no padrão visual da Hashdex |
 | `CONTEXTO.md` | Contexto completo para o grupo e para agentes de IA |
 | `AGENTS.md` / `CLAUDE.md` | Instruções curtas para agentes (apontam para o `CONTEXTO.md`) |
