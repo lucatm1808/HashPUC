@@ -160,6 +160,14 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   Sharpe −0,25 → 0,20 (ganho de +0,45),
   volatilidade 7,9% → 8,4%, retorno 7,2% → 10,8% a.a., máx. drawdown −19,2% → −19,1%. Os gráficos entram como imagem
   (53 mil pontos pesariam demais como gráfico nativo); para mudar, refaça o PNG a partir de `analise/resultados_cenarios.csv`.
+- `slide_por_que_tirar_do_ibov.pptx` (posição no deck a definir; é onde a covariância entra): "O Ibovespa é 18% da carteira,
+  mas responde por 52% do risco". Barras 100% empilhadas (gráfico nativo) com peso na carteira, contribuição de risco hoje e
+  com 5% de NCI tirado do Ibovespa: Ibovespa 18% do peso → 52% do risco → 32% com NCI; NCI entra com 23%; MSCI World 23%/22%;
+  IMA-B 15%/13%; CDI ~0. Números do Ibovespa: 2,4% a.a. no período (CDI 9,2%), vol. 24,8%. Custo de tirar de outra classe em
+  vez do Ibovespa, em Sharpe por p.p.: IFIX ≈ 0 (mas só tem 4%), Commodities −0,004, IHFA −0,009, MSCI World −0,010
+  (base: 5% só do Ibovespa, Sharpe 0,20). Contribuição de risco = peso × covariância com a carteira ÷ variância da carteira,
+  com a covariância dos retornos diários e pesos fixos (vol. 8,2% hoje e 8,6% com NCI; na simulação com rebalanceamento
+  mensal, 7,9% e 8,4%). Correlações do Ibovespa nas notas: 0,77 com IHFA, 0,63 com MSCI World, 0,61 com IMA-B, 0,25 com NCI.
 
 ## Material de referência (`referencias/`, vindo da fase anterior do desafio)
 
@@ -204,10 +212,12 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: slide 3 da apresentação (panorama do setor além do Bitcoin), com dados até 31/07/2025.
 - 05/12/2026: slide com os gráficos de Sharpe e drawdown dos 53 mil cenários.
 - 05/12/2026: gráfico da esquerda trocado pelo de ganho de Sharpe sobre a carteira original (novo zip do grupo).
+- 05/12/2026: slide "por que tirar do Ibovespa" (contribuição de risco antes e depois e custo de tirar de outra classe).
 
 ## Próximos passos possíveis
 
 - Decidir com o grupo entre dados em USD (CSV) ou R$ (PTAX) para a apresentação.
+- Definir a ordem dos slides prontos (panorama do setor, por que tirar do Ibovespa, Sharpe e drawdown) no deck final.
 - Fazer os slides 1 (capa) e 2 (Bitcoin) e os seguintes no mesmo padrão, com dados até 31/07/2025.
 - Levar os gráficos do simulador e da análise de cenários para os slides.
 - Testar a sensibilidade a rebalanceamento trimestral nos cenários da `analise/`.
