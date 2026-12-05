@@ -95,6 +95,38 @@ CDI no período: 9,19% a.a. Observação: no período 2020–2025 o Sharpe cresc
 porque o período pegou a grande alta de cripto. Não use "maior Sharpe" como recomendação sem discutir
 o viés do período (teste também janelas como 2022–2025, que pegam o inverno cripto).
 
+## Análise de cenários com até 5% de NCI (`analise/`)
+
+- **Pergunta:** qual a alocação mais equilibrada entre risco e retorno colocando até 5% de NCI, tirando só
+  de ativos de risco (Ibovespa, IHFA, IFIX, Commodities, MSCI World)? CDI e IMA-B nunca são reduzidos.
+- **Cenários:** NCI de 0,25% a 5% em passos de 0,25 p.p., saindo de qualquer combinação das 5 classes de risco
+  (também em passos de 0,25 p.p.): **53.017 combinações + a carteira original**. Mesmas premissas do simulador
+  (dias úteis, rebalanceamento mensal, 252 dias, Sharpe vs CDI).
+- **Arquivos:**
+  - `analise/motor.py`: motor vetorizado (numpy) da simulação e das métricas.
+  - `analise/cenarios_nci.py`: gera `analise/resultados_cenarios.csv` (todas as métricas; ~4 s; fora do git, é reproduzível).
+  - `analise/gerar_planilha.py`: gera `analise/simulacao_cenarios_nci.xlsx` (abas Resumo, Por nível de NCI,
+    Efeito por ativo, Todos os cenários, Metodologia). Os Δ vs original são fórmulas; depois de gerar, abra no
+    Excel e salve (ou recalcule) para gravar os valores.
+- **Índice de equilíbrio (0 a 1):** média de 10 critérios normalizados entre o pior e o melhor cenário: Sharpe,
+  Sortino, Calmar, Sharpe 2022–2025, Sharpe em R$ (retorno ajustado ao risco) e volatilidade, máx. drawdown,
+  pior janela de 12 meses, drawdown de 2022, drawdown em R$ (risco puro).
+- **Resultado principal (dados do CSV, período inteiro):**
+
+| Cenário | Retorno a.a. | Vol. | Sharpe | Máx. DD | 2022 | Posição |
+|---|---|---|---|---|---|---|
+| Carteira original | 7,20% | 7,90% | −0,25 | −19,18% | 5,37% | 53.018ª (última) |
+| **5% NCI tirado do Ibovespa (recomendada)** | 10,84% | 8,38% | 0,20 | −19,09% | 0,66% | 1ª |
+| 4,5 Ibov + 0,5 MSCI World | 10,81% | 8,41% | 0,19 | −19,15% | 0,79% | 6ª |
+| 2,5 Ibov + 2,5 MSCI World | 10,66% | 8,53% | 0,17 | −19,38% | 1,33% | 514ª |
+| 1% NCI do Ibovespa (vol. igual à original) | 7,93% | 7,90% | −0,16 | −19,16% | 4,42% | 46.248ª |
+
+- **Leitura:** o Sharpe sobe a cada degrau de NCI até 5%. O Ibovespa é a melhor fonte porque foi o ativo de risco
+  mais caro do período (vol. ~25% a.a. para ~2,4% a.a. de retorno): trocar Ibovespa por NCI sobe o retorno sem
+  quase mudar a volatilidade nem o drawdown. A recomendada ganha da original em 5 de 6 anos; perde em 2022
+  (inverno cripto). Na janela 2022–2025, o melhor Sharpe vem de tirar de Commodities e IFIX.
+  **Viés do período:** 2020–2025 teve forte alta de cripto e Ibovespa fraco; discutir isso na apresentação.
+
 ## Outros entregáveis
 
 - `Hashdex_Template.pptx`: template de PowerPoint no padrão visual dos "Materiais de Divulgação"
@@ -114,9 +146,12 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: template .pptx no padrão Hashdex criado a partir dos materiais de divulgação de nov/2026.
 - 05/12/2026: simulador próprio (carteira Majuba + NCI), arquivo de contexto e repositório no GitHub (privado).
 - 05/12/2026: NCI virou uma classe editável da carteira simulada (padrão 0%); o grupo escolhe de onde tirar.
+- 05/12/2026: simulação completa de 53.018 cenários com até 5% de NCI tirado dos ativos de risco; planilha em `analise/`.
 
 ## Próximos passos possíveis
 
 - Decidir com o grupo entre dados em USD (CSV) ou R$ (PTAX) para a apresentação.
 - Levar os gráficos do simulador para o template de slides.
-- Testar janelas de estresse (2022) e a sensibilidade a rebalanceamento trimestral.
+- Testar a sensibilidade a rebalanceamento trimestral nos cenários da `analise/`.
+- Decidir com o grupo entre a recomendada (5% do Ibovespa) e uma versão de fonte dividida (Ibovespa + MSCI World),
+  e levar a comparação com a carteira original para os slides.

@@ -2,3 +2,5 @@
 .claude/settings.local.json
 __pycache__/
 ~$*.pptx
+analise/resultados_cenarios.csv
+~$*.xlsx
