@@ -214,6 +214,10 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   template, 12 Recomendação, 13 Obrigado e, **temporariamente**, 14–16 as cópias originais das páginas do Rodrigo (para o grupo conferir;
   apagar depois). Há edição simultânea: liste os slides antes de mexer e confira se o grupo editou o slide à mão antes de substituí-lo
   (leve as edições para o gerador).
+- **Revisão de texto para a entrega (05/12/2026, feita direto no deck):** fontes só com os nomes das entidades, sem datas nem
+  parênteses (ex.: "Fontes: blockchain.com, SoSoValue, Hashdex, SEC e BCB."); textos longos viraram uma frase; frases terminam com
+  ponto (títulos, títulos de painel e legendas de gráfico ficam sem ponto). Os .pptx de `apresentacao/etapa3/` têm o texto de antes
+  dessa revisão: o texto final está no deck.
 - **Páginas do Rodrigo** (`Hashaton_rodrigo_desafio2.pptx`, na raiz, 16 páginas no template da Hashdex): as páginas 13, 15 e 16 foram
   levadas para o nosso template **sem mudar conteúdo** (texto, notas e dados dos gráficos idênticos; as partes do gráfico e a planilha
   embutida foram copiadas, só com cores do Majuba e Calibri). Saíram só as marcas do template dele (faixa "Hashdex Nasdaq CME Crypto
@@ -329,6 +333,7 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   agora na posição 2.
 - 05/12/2026: páginas 13, 15 e 16 do Rodrigo levadas para o template do Majuba sem mudar conteúdo (posições 2, 3 e 6 do deck) e
   cópias originais no fim do deck para conferência.
+- 05/12/2026: revisão de texto do deck para a entrega: fontes enxutas e sem datas, textos longos em uma frase, pontuação final.
 
 ## Próximos passos possíveis
 
