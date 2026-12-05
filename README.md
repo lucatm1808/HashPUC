@@ -24,4 +24,5 @@ e acesse http://localhost:8765. Para regerar os dados a partir de `precos.csv`: 
 | `simulador/` | Simulador da carteira Majuba + NCI |
 | `scripts/gerar_dados.py` | Gera `simulador/dados.js` |
 | `dados/ptax_usdbrl.csv` | Câmbio PTAX (Banco Central) para converter NCI e MSCI World em R$ |
+| `Hashdex_Template.pptx` | Template de slides no padrão visual da Hashdex |
 | `CONTEXTO.md` | Contexto completo para o grupo e para agentes de IA |

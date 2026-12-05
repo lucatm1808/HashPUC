@@ -94,7 +94,7 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 
 ## Outros entregáveis
 
-- `Hashdex_Template.pptx` (fora do repositório por enquanto): template de PowerPoint no padrão visual dos "Materiais de Divulgação"
+- `Hashdex_Template.pptx`: template de PowerPoint no padrão visual dos "Materiais de Divulgação"
   da Hashdex (nov/2026): títulos em Cambria, texto em Roboto, fundo azul-marinho com hexágonos,
   painéis `#F7F5F4`, destaque azul `#4D98F1`. 5 layouts (Capa, Divisor de Seção, Visão Geral, Conteúdo,
   Encerramento) e 12 slides de exemplo com dados do HASH11. Roboto precisa estar instalada para ficar idêntico.
