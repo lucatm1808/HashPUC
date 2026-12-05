@@ -208,12 +208,17 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - **Deck:** `HASHPUC_APP_FINAL.pptx` no OneDrive (fora do repositório), template novo nas cores do Majuba (verde-escuro `#183D2E`,
   dourado `#C9A45C`, creme `#F6F2EA`, texto secundário `#5E6B62`), Calibri em tudo. Layouts de conteúdo "Conteúdo – estilo DI1"
   (título, subtítulo, navegação de seções, fontes) e "(2 gráficos)"; o slide "Elementos do template" tem as peças para copiar
-  (numeração de painel, cartão de KPI, chips, citação, cores). Em 05/12/2026: 1 capa, 2–3 divisórias de exemplo, 4 **Fundamentos intactos**
-  (o grupo o pôs na posição 4), 5 **Instituições não saíram**, 6–7 conteúdo de exemplo, 8 Elementos do template, 9 Obrigado. Há edição simultânea: liste os
+  (numeração de painel, cartão de KPI, chips, citação, cores). Em 05/12/2026 (o grupo reordenou): 1 capa, 2 **Fundamentos intactos**,
+  3 **Instituições não saíram**, 4 conteúdo de exemplo, 5 Risco sob controle, 6 Elementos do template, 7 "Já aconteceu antes, a tendência
+  permanece", 8 "Se a alocação tivesse ocorrido antes, como performaria?", 9 Recomendação, 10 Obrigado. Há edição simultânea: liste os
   slides antes de mexer e confira se o grupo editou o slide à mão antes de substituí-lo (leve as edições para o gerador).
 - **Slide 4, Fundamentos intactos** (`apresentacao/etapa3/slide04_fundamentos_intactos.pptx`, com notas): "O preço caiu, mas os
-  fundamentos da tese seguem de pé". Quatro pilares, cada um com um número de 31/07/2025 → 10/10/2026 e o status "Avançou"
-  (o grupo trocou o de Oferta escassa, que era "Intacta"); faixa de baixo: "nenhum dos quatro pilares piorou":
+  fundamentos da tese seguem de pé". Quatro pilares, cada um com o status "Avançou", um número de 31/07/2025 → 10/10/2026 e **uma frase
+  só** (o grupo pediu menos texto, porque vai apresentar: no slide fica só o que se fala; os detalhes estão nas notas, que começam por
+  um roteiro de 1 minuto). Frases: "A rede ficou mais segura, mesmo com o BTC mais barato"; "Os ETFs seguiram captando durante a queda";
+  "Os governos guardaram o BTC; nenhum grande vendeu"; "Os EUA definiram o BTC como commodity". Faixa: "Caiu o preço (BTC −30%), não a
+  tese: nenhum dos quatro pilares piorou." A lei CLARITY (adiada no Senado em set/2026) saiu do slide porque o grupo a apagou no deck;
+  está nas notas. Números e fontes por pilar:
   - **Oferta escassa:** hashrate (média de 7 dias) 895 → 988 EH/s (+10%) com o BTC de US$ 117,8 mil para US$ 82,6 mil
     (−30%); 19,90 → 20,10 mi de BTC emitidos (o 20º milhão saiu em mar/2026); emissão de 0,8% ao ano, 0,4% depois de 2028.
     Fonte: blockchain.com. O hashrate chegou a 826 EH/s no fim de jan/2026.
@@ -305,6 +310,8 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: slide 5 "Instituições não saíram" (ETFs, governos e investidores 13F, sem a Strategy), com os gráficos do Hashathon
   atualizados até 10/10/2026, inserido no deck na posição 5.
 - 05/12/2026: slide 5 revisado: saiu o painel 13F (ficou nas notas) e os dois gráficos cresceram; trocado no deck.
+- 05/12/2026: slide "Fundamentos intactos" enxugado (um número e uma frase por pilar; detalhes e roteiro nas notas); trocado no deck,
+  agora na posição 2.
 
 ## Próximos passos possíveis
 
