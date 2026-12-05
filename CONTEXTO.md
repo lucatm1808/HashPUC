@@ -180,9 +180,10 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   Inflação 25% (R$ 500 mi), Ibovespa 13% (R$ 260 mi, −5 p.p.), Cripto (NCI) 5% (R$ 100 mi, +5 p.p., na coluna do Ibovespa,
   de onde sai), Renda Variável Global 13%, IHFA 10%, FII 4%, Commodities 4%. Áreas proporcionais aos pesos.
 - **Deck montado pelo grupo:** `HashPUC_Template.pptx` no OneDrive (fora do repositório), editado ao vivo pelo grupo. Em 05/12/2026:
-  1 capa, 2 O que é o NCI, 3 O que é o Bitcoin, 4 Adoção do Bitcoin, 5 Além do Bitcoin, 6 Como alocar na carteira (nosso treemap),
-  7 outra versão do mesmo slide (feita por outra pessoa, tema verde e dourado), 8 Com 5% de NCI, 9 Ibovespa, 10 Ganha em 5 de 6 anos,
-  11 Recomendação para o comitê. O slide de Contato saiu do deck. Ao mexer no deck, confira a lista de slides antes (há edição simultânea).
+  1 capa ("Alocação de cripto para a Majuba Capital"), 2 O que é o NCI, 3 O que é o Bitcoin, 4 Adoção do Bitcoin, 5 Além do Bitcoin,
+  6 Como alocar na carteira (treemap azul; o grupo escolheu esta versão em vez de uma verde e dourada), 7 Com 5% de NCI,
+  8 Ibovespa, 9 Ganha em 5 de 6 anos, 10 Recomendação para o comitê. O slide de Contato saiu do deck.
+  Ao mexer no deck, confira a lista de slides antes (há edição simultânea).
 
 ## Material de referência (`referencias/`, vindo da fase anterior do desafio)
 
@@ -234,7 +235,6 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 ## Próximos passos possíveis
 
 - Decidir com o grupo entre dados em USD (CSV) ou R$ (PTAX) para a apresentação.
-- Escolher entre as duas versões do slide "Como alocar" (6 e 7 do deck) e apagar a outra.
 - Fazer os slides 1 (capa) e 2 (Bitcoin) e os seguintes no mesmo padrão, com dados até 31/07/2025.
 - Levar os gráficos do simulador e da análise de cenários para os slides.
 - Testar a sensibilidade a rebalanceamento trimestral nos cenários da `analise/`.
