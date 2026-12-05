@@ -154,6 +154,11 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   stablecoins não rendem ao detentor (o valor fica com emissoras e redes); DeFi paga juros a quem empresta e alguns
   protocolos recompram o token; RWAs pagam o juro do ativo (T-bill ~4% a.a. em jul/2025). GENIUS Act e "60% do DeFi no
   Ethereum" ficaram nas notas do apresentador.
+- `slide_simulacao_sharpe_drawdown.pptx` (posição no deck a definir): "Com 5% de NCI, a carteira rende mais sem cair mais".
+  Os dois gráficos de dispersão dos 53 mil cenários feitos pelo grupo (Sharpe × volatilidade e retorno × máximo drawdown,
+  originais em `apresentacao/graficos/`) e, embaixo, original (laranja) → recomendada (azul): Sharpe −0,25 → 0,20,
+  volatilidade 7,9% → 8,4%, retorno 7,2% → 10,8% a.a., máx. drawdown −19,2% → −19,1%. Os gráficos entram como imagem
+  (53 mil pontos pesariam demais como gráfico nativo); para mudar, refaça o PNG a partir de `analise/resultados_cenarios.csv`.
 
 ## Material de referência (`referencias/`, vindo da fase anterior do desafio)
 
@@ -196,6 +201,7 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   (como no Market Pulse da Hashdex) adicionado à planilha.
 - 05/12/2026: planilha de filtros (Sharpe, retorno, volatilidade, drawdown, fronteira eficiente) com correlação.
 - 05/12/2026: slide 3 da apresentação (panorama do setor além do Bitcoin), com dados até 31/07/2025.
+- 05/12/2026: slide com os gráficos de Sharpe e drawdown dos 53 mil cenários.
 
 ## Próximos passos possíveis
 
