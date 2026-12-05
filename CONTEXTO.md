@@ -202,14 +202,14 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - **Plano do deck (feito pelo Rodrigo), 9 slides:** 1 Resumo (o fundo rendeu +22,8% contra +17,6% do CDI); 2 O que aconteceu
   (com e sem a alocação: retorno +27,3% sem cripto e +22,8% com, volatilidade 5,85% e 5,80%, drawdown −3,44% e −3,23%,
   custo de oportunidade de R$ 89 mi, sem rebalanceamento); 3 Por que caiu (eventos de curto prazo); 4 Fundamentos intactos;
-  5 Instituições não saíram (Strategy e fluxo dos ETFs); 6 Long term holders; 7 Ciclos e volatilidade (dizer "historicamente
+  5 Instituições não saíram (o grupo decidiu: ETFs, governos e investidores 13F, sem a Strategy); 6 Long term holders; 7 Ciclos e volatilidade (dizer "historicamente
   se recuperou", nunca "sempre volta"); 8 Risco sob controle (estresse: NCI −50% custa ~−1,4% do fundo; regra de rebalanceamento);
   9 Recomendação (manter o HASH11, prazo e gatilhos para reavaliar).
 - **Deck:** `HASHPUC_APP_FINAL.pptx` no OneDrive (fora do repositório), template novo nas cores do Majuba (verde-escuro `#183D2E`,
   dourado `#C9A45C`, creme `#F6F2EA`, texto secundário `#5E6B62`), Calibri em tudo. Layouts de conteúdo "Conteúdo – estilo DI1"
   (título, subtítulo, navegação de seções, fontes) e "(2 gráficos)"; o slide "Elementos do template" tem as peças para copiar
   (numeração de painel, cartão de KPI, chips, citação, cores). Em 05/12/2026: 1 capa, 2–3 divisórias de exemplo, 4 **Fundamentos intactos**
-  (o grupo o pôs na posição 4), 5–6 conteúdo de exemplo, 7 Elementos do template, 8 Obrigado. Há edição simultânea: liste os
+  (o grupo o pôs na posição 4), 5 **Instituições não saíram**, 6–7 conteúdo de exemplo, 8 Elementos do template, 9 Obrigado. Há edição simultânea: liste os
   slides antes de mexer e confira se o grupo editou o slide à mão antes de substituí-lo (leve as edições para o gerador).
 - **Slide 4, Fundamentos intactos** (`apresentacao/etapa3/slide04_fundamentos_intactos.pptx`, com notas): "O preço caiu, mas os
   fundamentos da tese seguem de pé". Quatro pilares, cada um com um número de 31/07/2025 → 10/10/2026 e o status "Avançou"
@@ -228,6 +228,22 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
     Novos compradores: Texas (US$ 5 mi em IBIT, 20/11/2025) e banco central tcheco (carteira de teste de US$ 1 mi, 13/11/2025).
     A correlação com o ouro saiu do slide (pedido do grupo). Pergunta provável do conselho, nas notas: o ouro subiu 27%
     (US$ 3.291 → 4.194) e o BTC foi de 10% para 5,7% do valor do ouro.
+- **Slide 5, Instituições não saíram** (`apresentacao/etapa3/slide05_instituicoes.pptx`, com notas): "Na queda, as instituições de
+  longo prazo não saíram". Três painéis com gráficos nativos, os dois primeiros vindos do deck do Hashathon e cortados em 10/10/2026:
+  - **ETFs:** fluxo líquido acumulado (área, US$ bi) × preço do BTC (linha, US$ mil, blockchain.com) de 31/07/2025 a 10/10/2026:
+    55,0 → 51,2 (30/06/2026) → 57,2, com o BTC 117,8 → 60,1 → 82,6. No fundo, preço −49% e fluxo −7%. Os ETFs guardam ~1,29 mi BTC
+    (08/10/2026, Finbold/Tokenpost), 6% da oferta.
+  - **Governos:** BTC sob custódia por país (barras empilhadas, mil BTC), 2020 a set/2026: total 331,9 → 471,0 (2024) → 599,6 (2025)
+    → 598,4; EUA 198 → 328,4, China 190 e Reino Unido 61,2 constantes; "Outros" 20,0 → 18,8 (vendas do Butão), por isso o slide diz
+    "os grandes não venderam".
+  - **Investidores profissionais (13F):** variação do BTC detido via ETFs no 2º tri de 2026, o trimestre do fundo (CoinShares,
+    Bitcoin 13F Q2 2026, publicado em 09/10/2026): 13F no total +1,3% (261 → 264 mil BTC), assessores −3,0%, ETFs no total −6,3%,
+    fora do 13F −8,3%, hedge funds −22% (48,6 → 37,8 mil). Fatia 13F nos ETFs 20,8% → 22,4%, a primeira alta desde o 2º tri de 2025.
+    Abu Dhabi 8,4 mil BTC (mantido), Morgan Stanley 10,4 mil. Nas notas: Harvard cortou o IBIT em 21% (4º tri/25) e 43% (1º tri/26)
+    antes de manter no 2º tri. Os 13F do 3º tri só saem em nov/2026, depois da data de corte.
+  - Os números de ETFs e governos repetem os dos cards 2 e 3 do slide 4; o grupo pode enxugar um dos dois.
+  - Como foi feito: gráficos gerados com pptxgenjs (com planilha embutida), ajustados no XML (rótulos só em alguns pontos, cores por
+    barra, Calibri) e montados sobre o layout "Conteúdo – estilo DI1" da cópia do template.
   - **Regulação (avançou):** SEC e CFTC classificaram BTC e ETH como commodities digitais (17/03/2026); regras do BC (Resoluções
     519 a 521) em vigor desde 02/02/2026; regra geral da SEC para ETFs de cripto (17/09/2025). Pendente: CLARITY adiado no
     plenário do Senado (49 de 60 votos em 15/09/2026; recomeça do zero se não passar até jan/2027).
@@ -289,14 +305,16 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: slide 4 revisado a pedido do grupo: Adoção mostra o fluxo dos ETFs (não só a Vanguard) e Reserva de Valor mostra os
   governos guardando BTC (saiu a correlação com o ouro); trocado no deck na posição 4. Texto do deck e do enunciado da fase 1 em
   `referencias/` (.md) e PDF do deck atualizado para a versão final.
+- 05/12/2026: slide 5 "Instituições não saíram" (ETFs, governos e investidores 13F, sem a Strategy), com os gráficos do Hashathon
+  atualizados até 10/10/2026, inserido no deck na posição 5.
 
 ## Próximos passos possíveis
 
-- Etapa 3: fazer os slides 1–3 e 5–9 do plano do Rodrigo, com dados até 10/10/2026 (pendências dele: catalisadores da queda,
-  Strategy e fluxo dos ETFs, long term holders, ciclos anteriores, regra de rebalanceamento e cenário de estresse).
+- Etapa 3: fazer os slides 1–3 e 6–9 do plano do Rodrigo, com dados até 10/10/2026 (pendências dele: catalisadores da queda,
+  long term holders, ciclos anteriores, regra de rebalanceamento e cenário de estresse).
 - Etapa 3: combinar os nomes das seções da navegação.
-- Etapa 3: o fluxo dos ETFs já está no slide 4; no slide 5 (Instituições não saíram), focar na Strategy (628.791 BTC em
-  31/07/2025 → 847.666 em 30/09/2026, com vendas pequenas no 3º tri) e mostrar o fluxo dos ETFs só como gráfico no tempo, sem repetir números.
+- Etapa 3: decidir se os cards 2 e 3 do slide 4 (fluxo dos ETFs e BTC dos EUA) ficam como estão ou trocam de número, já que o slide 5
+  mostra os mesmos dados em gráfico.
 
 - Decidir com o grupo entre dados em USD (CSV) ou R$ (PTAX) para a apresentação.
 - Fazer os slides 1 (capa) e 2 (Bitcoin) e os seguintes no mesmo padrão, com dados até 31/07/2025.
