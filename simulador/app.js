@@ -10,7 +10,10 @@ const CLASSES = [
   { col: 'ifix',        n: 'Fundo Imobiliário',       idx: 'IFIX',       p: 4 },
   { col: 'commodities', n: 'Commodities',             idx: 'índice',     p: 4 },
   { col: 'msci_world',  n: 'Renda Variável Global',   idx: 'MSCI World', p: 13 },
+  { col: 'nci',         n: 'Cripto (NCI)',            idx: 'HASH11',     p: 0 },
 ];
+// Carteira atual do Majuba (referência fixa de comparação).
+const MAJUBA = Object.fromEntries(CLASSES.map((c) => [c.col, c.p / 100]));
 const BENCH = [
   { col: 'cdi', n: 'CDI', c: '#a9b4a6', on: true },
   { col: 'ibovespa', n: 'Ibovespa', c: '#8fb39a', on: true },
@@ -94,19 +97,17 @@ function metrics(v, cdi, i0) {
 }
 
 // ---------- Pesos ----------
-function baseWeights() {
+// Pesos da carteira simulada (inputs, incluindo o NCI).
+function simWeights() {
   const w = {}; let tot = 0;
   for (const c of CLASSES) { const x = Math.max(0, +$('#w_' + c.col).value || 0); w[c.col] = x; tot += x; }
   for (const k in w) w[k] = tot > 0 ? w[k] / tot : 0; // normaliza se não somar 100
   return { w, tot };
 }
-function withNci(base, nciPct, fonte) {
-  const n = nciPct / 100, w = { ...base };
-  if (fonte === 'prop') { for (const k in w) w[k] *= 1 - n; }
-  else {
-    const take = Math.min(w[fonte] || 0, n); w[fonte] -= take;
-    const f = (1 - n) / (1 - take); for (const k in w) w[k] *= f; // o que faltar sai proporcional das demais
-  }
+// Carteira atual com x% de NCI tirado proporcionalmente de todas as classes (usada na sensibilidade).
+function withNci(base, nciPct) {
+  const n = nciPct / 100, w = {};
+  for (const k in base) w[k] = k === 'nci' ? 0 : base[k] * (1 - n);
   w.nci = n;
   return w;
 }
@@ -114,18 +115,15 @@ function withNci(base, nciPct, fonte) {
 // ---------- UI ----------
 function buildControls() {
   $('#base').innerHTML = CLASSES.map((c) =>
-    `<div class="row"><label for="w_${c.col}">${c.n} <span class="hint">${c.idx}</span></label>` +
+    `<div class="row${c.col === 'nci' ? ' nci' : ''}"><label for="w_${c.col}">${c.n} <span class="hint">${c.idx}</span></label>` +
     `<input type="number" id="w_${c.col}" min="0" max="100" step="0.5" value="${c.p}"></div>`).join('');
-  $('#fonte').innerHTML = '<option value="prop">Proporcional de todas as classes</option>' +
-    CLASSES.map((c) => `<option value="${c.col}">Só de ${c.n}</option>`).join('');
   $('#bench').innerHTML = BENCH.map((b, i) =>
     `<label><input type="checkbox" data-b="${i}" ${b.on ? 'checked' : ''}><span style="color:${b.c}">${b.n}</span></label>`).join('');
   $('#ref').innerHTML = '<option value="atual">Carteira atual</option>' + BENCH.filter((b) => b.col !== 'nci').map((b) => `<option value="${b.col}">${b.n}</option>`).join('');
   $('#ini').min = $('#fim').min = D[0]; $('#ini').max = $('#fim').max = D[D.length - 1];
   $('#ini').value = D[0]; $('#fim').value = D[D.length - 1];
   $('#reset').onclick = () => { CLASSES.forEach((c) => ($('#w_' + c.col).value = c.p)); run(); };
-  $('#nci').oninput = () => { $('#nciLbl').textContent = num(+$('#nci').value, +$('#nci').value % 1 ? 1 : 0); run(); };
-  document.querySelectorAll('aside input, aside select, #ref').forEach((el) => { if (el.id !== 'nci') el.addEventListener('change', run); });
+  document.querySelectorAll('aside input, aside select, #ref').forEach((el) => el.addEventListener(el.type === 'number' ? 'input' : 'change', run));
 }
 const range = () => {
   let a = D.findIndex((d) => d >= $('#ini').value), b = D.length - 1;
@@ -167,15 +165,16 @@ const ds = (label, data, color, extra = {}) => ({ label, data: Array.from(data),
 // ---------- Execução ----------
 function run() {
   buildPrices($('#moeda').value);
-  const { w: base, tot } = baseWeights();
-  $('#baseSum').textContent = num(tot, tot % 1 ? 1 : 0) + '%';
-  $('#baseSum').className = Math.abs(tot - 100) > 1e-6 ? 'bad' : '';
-  if (Math.abs(tot - 100) > 1e-6) $('#baseSum').textContent += ' (normalizado)';
-  const nci = +$('#nci').value, fonte = $('#fonte').value, reb = $('#reb').value;
+  const { w: sim, tot } = simWeights();
+  const off = Math.abs(tot - 100) > 0.01;
+  const pp = (x) => num(Math.abs(x), 2).replace(/,00$/, '');
+  $('#baseSum').textContent = pp(tot) + '%' + (!off ? '' : tot > 100 ? ` (${pp(tot - 100)} p.p. acima; tire de alguma classe)` : ` (faltam ${pp(100 - tot)} p.p.)`);
+  $('#baseSum').className = off ? 'bad' : '';
+  const nci = Math.round(sim.nci * 1e4) / 100, reb = $('#reb').value;
   const [i0, i1] = range();
   const labels = D.slice(i0, i1 + 1);
   const cdi = seriesOf('cdi', i0, i1);
-  const vA = simulate(base, i0, i1, reb), vN = simulate(withNci(base, nci, fonte), i0, i1, reb);
+  const vA = simulate(MAJUBA, i0, i1, reb), vN = simulate(sim, i0, i1, reb);
   const mA = metrics(vA, cdi, i0), mN = metrics(vN, cdi, i0);
   const benches = BENCH.filter((b, i) => document.querySelector(`[data-b="${i}"]`).checked)
     .map((b) => { const v = seriesOf(b.col, i0, i1); return { ...b, v, m: metrics(v, cdi, i0) }; });
@@ -192,7 +191,7 @@ function run() {
     kpi('Sharpe', mA.sharpe, mN.sharpe, num, 'up') + kpi('Máx. drawdown', mA.mdd, mN.mdd, pct, 'up');
 
   // Tabela de estatísticas
-  const cols = [{ n: 'Carteira atual', m: mA }, { n: `Com ${nciTxt} NCI`, m: mN }, ...benches.map((b) => ({ n: b.n, m: b.m }))];
+  const cols = [{ n: 'Carteira atual', m: mA }, { n: `Simulada (${nciTxt} NCI)`, m: mN }, ...benches.map((b) => ({ n: b.n, m: b.m }))];
   const rowsDef = [
     ['Retorno acumulado', (m) => pct(m.total), (a, b) => b.total - a.total, 'pp'],
     ['Retorno anualizado', (m) => pct(m.cagr), (a, b) => b.cagr - a.cagr, 'pp'],
@@ -218,16 +217,20 @@ function run() {
 
   // Sensibilidade
   const steps = []; for (let x = 0; x <= 30; x += 1) steps.push(x);
-  const sw = steps.map((x) => ({ x, m: metrics(simulate(withNci(base, x, fonte), i0, i1, reb), cdi, i0) }));
+  const sw = steps.map((x) => ({ x, m: metrics(simulate(withNci(MAJUBA, x), i0, i1, reb), cdi, i0) }));
   const best = sw.reduce((a, b) => (b.m.sharpe > a.m.sharpe ? b : a));
   const shown = sw.filter((s) => s.x <= 15 || s.x % 5 === 0);
   $('#sweep').innerHTML = '<thead><tr><th>% NCI</th><th>Retorno a.a.</th><th>Excesso vs atual</th><th>Volatilidade</th><th>Sharpe</th><th>Sortino</th><th>Máx. drawdown</th><th>Retorno acumulado</th></tr></thead><tbody>' +
     shown.map((s) => `<tr data-x="${s.x}" class="${s.x === nci ? 'sel' : ''} ${s === best ? 'best' : ''}"><td>${s.x}%</td><td>${pct(s.m.cagr)}</td>` +
       `<td class="${sgn(s.m.cagr - mA.cagr)}">${num((s.m.cagr - mA.cagr) * 100)} p.p.</td><td>${pct(s.m.vol)}</td><td>${num(s.m.sharpe)}</td><td>${num(s.m.sortino)}</td><td>${pct(s.m.mdd)}</td><td>${pct(s.m.total)}</td></tr>`).join('') + '</tbody>';
-  document.querySelectorAll('#sweep tbody tr').forEach((tr) => (tr.onclick = () => { $('#nci').value = tr.dataset.x; $('#nci').oninput(); }));
+  document.querySelectorAll('#sweep tbody tr').forEach((tr) => (tr.onclick = () => {
+    const w = withNci(MAJUBA, +tr.dataset.x);
+    CLASSES.forEach((c) => ($('#w_' + c.col).value = Math.round(w[c.col] * 1e4) / 100));
+    run();
+  }));
 
   // Retornos por período
-  const lines = [{ n: 'Carteira atual', v: vA }, { n: `Com ${nciTxt} NCI`, v: vN }, ...benches.map((b) => ({ n: b.n, v: b.v }))];
+  const lines = [{ n: 'Carteira atual', v: vA }, { n: `Simulada (${nciTxt} NCI)`, v: vN }, ...benches.map((b) => ({ n: b.n, v: b.v }))];
   const per = [];
   const years = [...new Set(labels.map((d) => d.slice(0, 4)))];
   for (const y of years) {
@@ -245,16 +248,16 @@ function run() {
 
   // Gráficos
   if (!CH.evo) return;
-  CH.evo.data = { labels, datasets: [ds('Carteira atual', vA.map((x) => x * 1e4), COR.atual), ds(`Com ${nciTxt} NCI`, vN.map((x) => x * 1e4), COR.nci),
+  CH.evo.data = { labels, datasets: [ds('Carteira atual', vA.map((x) => x * 1e4), COR.atual), ds(`Simulada (${nciTxt} NCI)`, vN.map((x) => x * 1e4), COR.nci),
     ...benches.map((b) => ds(b.n, b.v.map((x) => x * 1e4), b.c, { borderWidth: 1.5, borderDash: [5, 4] }))] };
   CH.evo.update();
   const ref = $('#ref').value, rv = ref === 'atual' ? vA : seriesOf(ref, i0, i1);
   const refName = ref === 'atual' ? 'carteira atual' : BENCH.find((b) => b.col === ref).n;
-  CH.exc.data = { labels, datasets: [ds(`Com ${nciTxt} NCI − ${refName}`, vN.map((x, t) => (x - rv[t]) * 100), COR.nci,
+  CH.exc.data = { labels, datasets: [ds(`Simulada − ${refName}`, vN.map((x, t) => (x - rv[t]) * 100), COR.nci,
     { fill: { target: 'origin', above: 'rgba(111,207,151,.22)', below: 'rgba(229,115,115,.25)' } }),
     ...(ref !== 'atual' ? [ds(`Carteira atual − ${refName}`, vA.map((x, t) => (x - rv[t]) * 100), COR.atual, { borderWidth: 1.5 })] : [])] };
   CH.exc.update();
-  CH.dd.data = { labels, datasets: [ds('Carteira atual', mA.dd.map((x) => x * 100), COR.atual), ds(`Com ${nciTxt} NCI`, mN.dd.map((x) => x * 100), COR.nci)] };
+  CH.dd.data = { labels, datasets: [ds('Carteira atual', mA.dd.map((x) => x * 100), COR.atual), ds(`Simulada (${nciTxt} NCI)`, mN.dd.map((x) => x * 100), COR.nci)] };
   CH.dd.update();
   CH.sw.data = { labels: steps, datasets: [
     ds('Retorno a.a.', sw.map((s) => s.m.cagr * 100), COR.pos, { yAxisID: 'y', pointRadius: 0 }),

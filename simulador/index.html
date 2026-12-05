@@ -29,8 +29,8 @@
   input[type=range] { width:100%; accent-color:var(--nci); }
   .sum { display:flex; justify-content:space-between; border-top:1px solid var(--line); margin-top:8px; padding-top:8px; font-size:13px; }
   .bad { color:var(--neg); }
-  .nci-box { background:var(--card2); border-radius:8px; padding:12px; margin-top:6px; }
-  .nci-val { font:600 30px var(--serif); color:var(--nci); }
+  .row.nci { background:rgba(77,152,241,.12); border-radius:6px; padding:4px 6px; margin:8px -6px 5px; }
+  .row.nci label { color:var(--nci); font-weight:600; }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .chk { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; }
   .chk label { display:flex; gap:5px; align-items:center; cursor:pointer; }
@@ -68,23 +68,16 @@
 <div class="wrap">
 <aside>
   <div class="card">
-    <h2>Carteira atual</h2>
-    <p class="hint">Pesos do fundo Majuba (editáveis). Devem somar 100%.</p>
+    <h2>Carteira simulada</h2>
+    <p class="hint">Começa igual à carteira atual do Majuba, com NCI em 0%. Coloque o % de NCI e tire de onde quiser; o total deve dar 100%. A comparação é sempre contra a carteira atual.</p>
     <div id="base"></div>
     <div class="sum"><span>Total</span><b id="baseSum">100%</b></div>
     <button id="reset" style="margin-top:8px">Restaurar carteira Majuba</button>
   </div>
 
   <div class="card">
-    <h2>Alocação em NCI</h2>
-    <div class="nci-box">
-      <div class="nci-val"><span id="nciLbl">5</span>%</div>
-      <input type="range" id="nci" min="0" max="30" step="0.5" value="5" aria-label="Percentual em NCI">
-      <div class="hint">Nasdaq CME Crypto Index (base do HASH11)</div>
-    </div>
-    <h3>De onde sai o NCI</h3>
-    <select id="fonte"></select>
-    <h3>Período</h3>
+    <h2>Parâmetros</h2>
+    <h3 style="margin-top:0">Período</h3>
     <div class="grid2"><input type="date" id="ini" aria-label="Início"><input type="date" id="fim" aria-label="Fim"></div>
     <h3>Rebalanceamento</h3>
     <select id="reb">
@@ -102,7 +95,7 @@
 
 <main>
   <div class="card">
-    <div class="head"><h2>Resumo: carteira atual × com <span class="nciTxt">5%</span> de NCI</h2><span class="hint" id="periodo"></span></div>
+    <div class="head"><h2>Resumo: carteira atual × carteira simulada (<span class="nciTxt">0%</span> de NCI)</h2><span class="hint" id="periodo"></span></div>
     <div class="kpis" id="kpis"></div>
     <div class="tbl"><table id="stats"></table></div>
   </div>
@@ -115,7 +108,7 @@
   <div class="card">
     <div class="head"><h2>Retorno acima de…</h2>
       <select id="ref" aria-label="Referência"></select></div>
-    <p class="hint" style="margin-bottom:6px">Diferença de retorno acumulado (pontos percentuais) entre a carteira com NCI e a referência escolhida.</p>
+    <p class="hint" style="margin-bottom:6px">Diferença de retorno acumulado (pontos percentuais) entre a carteira simulada e a referência escolhida.</p>
     <div class="chart"><canvas id="cExc"></canvas></div>
   </div>
 
@@ -125,7 +118,7 @@
   </div>
 
   <div class="card">
-    <div class="head"><h2>Sensibilidade ao % de NCI</h2><span class="hint">Clique numa linha para aplicar. ★ = maior Sharpe.</span></div>
+    <div class="head"><h2>Sensibilidade ao % de NCI</h2><span class="hint">NCI tirado proporcionalmente de todas as classes da carteira atual. Clique numa linha para copiar os pesos para a carteira simulada. ★ = maior Sharpe.</span></div>
     <div class="chart" style="height:260px"><canvas id="cSw"></canvas></div>
     <div class="tbl" style="margin-top:12px"><table id="sweep"></table></div>
   </div>

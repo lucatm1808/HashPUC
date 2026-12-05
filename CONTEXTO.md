@@ -69,13 +69,16 @@ Como funciona (visto em 05/12/2026):
   - `simulador/index.html`: layout e estilos (tema escuro verde/dourado do Majuba).
   - `simulador/app.js`: lógica toda (pesos, simulação com rebalanceamento, métricas, gráficos).
   - `simulador/dados.js`: dados gerados. **Não edite à mão**; rode `python3 scripts/gerar_dados.py`.
-- Entradas: pesos da carteira atual (padrão = Majuba), % de NCI (0–30%), de onde sai o NCI
-  (proporcional ou de uma classe específica), período, rebalanceamento (mensal/trimestral/anual/nenhum),
+- Entradas: pesos da **carteira simulada**, com as 7 classes do Majuba + **Cripto (NCI), que começa em 0%**.
+  O usuário define o % de NCI e escolhe manualmente de quais classes tirar (o total deve somar 100%;
+  se não somar, o total fica vermelho e os pesos são normalizados no cálculo). A comparação é sempre
+  contra a carteira atual do Majuba (pesos fixos). Também: período, rebalanceamento (mensal/trimestral/anual/nenhum),
   moeda de NCI/MSCI World, benchmarks (CDI, Ibovespa, IMA-B, IHFA, MSCI World, NCI 100%).
 - Saídas: KPIs, tabela comparativa (retorno acumulado e anualizado, volatilidade, Sharpe, Sortino, máx. drawdown,
   data do fundo, dias para recuperar, Calmar, melhor e pior mês) contra a carteira atual e benchmarks;
   gráficos de evolução de R$ 10 mil, **retorno acima da carteira atual ou de um benchmark** (p.p.), drawdown;
-  tabela e gráfico de sensibilidade de 0 a 30% de NCI (★ = maior Sharpe); retornos por ano e 12/24/36 meses.
+  tabela e gráfico de sensibilidade de 0 a 30% de NCI tirado proporcionalmente da carteira atual
+  (★ = maior Sharpe; clicar numa linha copia aqueles pesos para a carteira simulada); retornos por ano e 12/24/36 meses.
 - Fórmulas: retornos diários; anualização com 252 dias úteis; Sharpe e Sortino usam o CDI do mesmo período
   como taxa livre de risco (igual à Hashdex); Sortino usa o desvio só dos dias abaixo do CDI.
 - Validação: o motor em JS bate com um cálculo independente em Python (mesmas premissas).
@@ -110,6 +113,7 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 
 - 05/12/2026: template .pptx no padrão Hashdex criado a partir dos materiais de divulgação de nov/2026.
 - 05/12/2026: simulador próprio (carteira Majuba + NCI), arquivo de contexto e repositório no GitHub (privado).
+- 05/12/2026: NCI virou uma classe editável da carteira simulada (padrão 0%); o grupo escolhe de onde tirar.
 
 ## Próximos passos possíveis
 
