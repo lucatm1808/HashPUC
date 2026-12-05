@@ -9,6 +9,9 @@ Grupo da PUC no desafio da Hashdex (gestora de cripto: ETFs HASH11, BITH11 etc.)
 Nosso "cliente" é um gestor fictício, o **Majuba Family Office**, e a tese é avaliar
 a inclusão de cripto, via **NCI (Nasdaq CME Crypto Index, base do HASH11)**, na carteira dele.
 
+**Data de corte: no case 2 simulamos estar em 31/07/2025.** Não use nenhum dado posterior a essa data
+(nem nos slides, nem nas análises). O material da fase 1 (`referencias/`) tem dados até nov/2026: só reaproveite a ideia.
+
 ## Cliente: Majuba Family Office (fonte: `majuba-family-office.html`)
 
 - **Gestor:** Majuba Family Office. Há mais de 25 anos cuida do patrimônio de famílias empresárias.
@@ -137,12 +140,25 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   compensação, os 5% de NCI respondem por 24% da variância da carteira.
   **Viés do período:** 2020–2025 teve forte alta de cripto e Ibovespa fraco; discutir isso na apresentação.
 
+## Apresentação do case 2 (`apresentacao/`)
+
+- Vai ser apresentada ao vivo: pouco texto por slide, números grandes, mensagem no título. Use o `Hashdex_Template.pptx`
+  (layout "Hashdex - Conteúdo" para slides de conteúdo); nada do template da fase 1.
+- Estrutura combinada: 1) capa; 2) o que é o Bitcoin; 3) panorama do resto do setor; (próximos a definir).
+- `slide03_panorama_setor.pptx` (pronto, com notas do apresentador): "Além do Bitcoin: contratos inteligentes e dólar digital".
+  Rosca do mercado em 31/07/2025 (US$ 3,78 tri: BTC 60,9%, ETH 11,8%, stablecoins 6,9%, outras 20,4%) e quatro números:
+  Ethereum US$ 446 bi (valor de mercado), stablecoins US$ 260 bi (+59% em 12 meses; GENIUS Act sancionado em 18/07/2025),
+  DeFi US$ 136 bi travados (60% no Ethereum) e RWAs ~US$ 25 bi (rwa.xyz, jul/2025). Fontes: CoinMarketCap, Yahoo Finance,
+  DefiLlama, rwa.xyz. Para juntar no deck final: copiar o slide no PowerPoint mantendo a formatação de origem.
+
 ## Material de referência (`referencias/`, vindo da fase anterior do desafio)
 
 - `Market-Pulse-Q326-BR.pdf` (Hashdex, 43 p., dados até 30/09/2026) e `notas-market-pulse-q326.md` (pontos com página).
   Os mais úteis para nós: **p. 33** (5% em NCI elevou o retorno em todas as janelas de 3 anos, +3,7 p.p. a.a. em média),
   **p. 34** (esperar o "momento certo" valeu a pena em só 52%, 40% e 12% dos casos para 1 mês, 6 meses e 2 anos),
   **p. 31** (NCI: 9 ativos, 87% do mercado investível, BTC 66%), p. 23 (duração das fases de baixa) e p. 25–28 (riscos).
+- `case-fase1-hashathon.pdf`: o deck que o grupo entregou na fase 1 (indústria cripto, tese BTC como reserva de valor
+  de consenso, stablecoins e RWAs). Bom para ideias e estrutura; os números vão até nov/2026 e precisam ser refeitos até 31/07/2025.
 - `estudo-btc-reserva/`: estudo de 20/11/2026 sobre o BTC como reserva de valor (argumentos a favor e contra checados,
   autores, transcrições de 4 vídeos). Conclusão: "ativo de reserva em formação", ainda não reserva estabelecida (caiu junto
   com a bolsa em 2022–2026). Serve para o slide de riscos e para a conversa com o Marcelo: oferta fixa, adoção institucional
@@ -175,11 +191,13 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: material da fase anterior revisado: `referencias/` mantida, `tools/` removida; teste de janelas de 3 anos
   (como no Market Pulse da Hashdex) adicionado à planilha.
 - 05/12/2026: planilha de filtros (Sharpe, retorno, volatilidade, drawdown, fronteira eficiente) com correlação.
+- 05/12/2026: slide 3 da apresentação (panorama do setor além do Bitcoin), com dados até 31/07/2025.
 
 ## Próximos passos possíveis
 
 - Decidir com o grupo entre dados em USD (CSV) ou R$ (PTAX) para a apresentação.
-- Levar os gráficos do simulador para o template de slides.
+- Fazer os slides 1 (capa) e 2 (Bitcoin) e os seguintes no mesmo padrão, com dados até 31/07/2025.
+- Levar os gráficos do simulador e da análise de cenários para os slides.
 - Testar a sensibilidade a rebalanceamento trimestral nos cenários da `analise/`.
 - Decidir com o grupo entre a recomendada (5% do Ibovespa) e uma versão de fonte dividida (Ibovespa + MSCI World),
   e levar a comparação com a carteira original para os slides.

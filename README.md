@@ -27,7 +27,8 @@ e acesse http://localhost:8765. Para regerar os dados a partir de `precos.csv`: 
 | `analise/simulacao_cenarios_nci.xlsx` | 53.018 cenários com até 5% de NCI e a alocação recomendada |
 | `analise/filtros_cenarios_nci.xlsx` | Os cenários filtrados por Sharpe, retorno, volatilidade, drawdown e equilíbrio, com correlação |
 | `analise/*.py` | Scripts que geram a planilha (`cenarios_nci.py`, depois `gerar_planilha.py` e `filtrar_cenarios.py`) |
-| `referencias/` | Market Pulse T3'26 da Hashdex e estudo sobre BTC como reserva de valor (fase anterior) |
+| `referencias/` | Deck da fase 1, Market Pulse T3'26 da Hashdex e estudo sobre BTC como reserva de valor |
+| `apresentacao/` | Slides do case 2 (no template atual, dados até 31/07/2025) |
 | `Hashdex_Template.pptx` | Template de slides no padrão visual da Hashdex |
 | `CONTEXTO.md` | Contexto completo para o grupo e para agentes de IA |
 | `AGENTS.md` / `CLAUDE.md` | Instruções curtas para agentes (apontam para o `CONTEXTO.md`) |
