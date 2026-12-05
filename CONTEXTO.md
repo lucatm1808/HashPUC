@@ -180,7 +180,7 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   Inflação 25% (R$ 500 mi), Ibovespa 13% (R$ 260 mi, −5 p.p.), Cripto (NCI) 5% (R$ 100 mi, +5 p.p., na coluna do Ibovespa,
   de onde sai), Renda Variável Global 13%, IHFA 10%, FII 4%, Commodities 4%. Áreas proporcionais aos pesos.
 - **Deck montado pelo grupo:** `HashPUC_Template.pptx` no OneDrive (fora do repositório), editado ao vivo pelo grupo. Em 05/12/2026:
-  1 capa ("Alocação de cripto para a Majuba Capital"), 2 O que é o NCI, 3 O que é o Bitcoin, 4 Adoção do Bitcoin, 5 Além do Bitcoin,
+  1 capa ("Cripto na carteira do Majuba Family Office", julho de 2025), 2 O que é o NCI, 3 O que é o Bitcoin, 4 Adoção do Bitcoin, 5 Além do Bitcoin,
   6 Como alocar na carteira (treemap azul; o grupo escolheu esta versão em vez de uma verde e dourada), 7 Com 5% de NCI,
   8 Ibovespa, 9 Ganha em 5 de 6 anos, 10 Recomendação para o comitê. O slide de Contato saiu do deck.
   Ao mexer no deck, confira a lista de slides antes (há edição simultânea).
