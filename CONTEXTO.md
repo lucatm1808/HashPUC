@@ -150,6 +150,10 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   Ethereum US$ 446 bi (valor de mercado), stablecoins US$ 260 bi (+59% em 12 meses; GENIUS Act sancionado em 18/07/2025),
   DeFi US$ 136 bi travados (60% no Ethereum) e RWAs ~US$ 25 bi (rwa.xyz, jul/2025). Fontes: CoinMarketCap, Yahoo Finance,
   DefiLlama, rwa.xyz. Para juntar no deck final: copiar o slide no PowerPoint mantendo a formatação de origem.
+  Cada tópico tem uma linha "Retorno" (como gera valor para o investidor): ETH com staking de ~3% a.a. e queima de taxas;
+  stablecoins não rendem ao detentor (o valor fica com emissoras e redes); DeFi paga juros a quem empresta e alguns
+  protocolos recompram o token; RWAs pagam o juro do ativo (T-bill ~4% a.a. em jul/2025). GENIUS Act e "60% do DeFi no
+  Ethereum" ficaram nas notas do apresentador.
 
 ## Material de referência (`referencias/`, vindo da fase anterior do desafio)
 
