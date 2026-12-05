@@ -175,6 +175,15 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   variância da carteira 67,7 → 74,0. Ponto principal: mesmo fora da carteira, a covariância do NCI com ela (160,9) é menor
   que a do Ibovespa (194,2); por isso o primeiro p.p. trocado não aumenta o risco (vol. 8,23% → 8,21% com pesos fixos).
 
+- `slide_transicao_alocacao.pptx`: capa de transição da introdução para a alocação (layout "Divisor de Seção", fundo azul),
+  "Como alocar na carteira", com um treemap da carteira proposta no estilo da página do Majuba: Renda Fixa 26% (R$ 520 mi),
+  Inflação 25% (R$ 500 mi), Ibovespa 13% (R$ 260 mi, −5 p.p.), Cripto (NCI) 5% (R$ 100 mi, +5 p.p., na coluna do Ibovespa,
+  de onde sai), Renda Variável Global 13%, IHFA 10%, FII 4%, Commodities 4%. Áreas proporcionais aos pesos.
+- **Deck montado pelo grupo:** `HashPUC_Template.pptx` no OneDrive (fora do repositório), editado ao vivo pelo grupo. Em 05/12/2026:
+  1 capa, 2 O que é o NCI, 3 O que é o Bitcoin, 4 Adoção do Bitcoin, 5 Além do Bitcoin, 6 Como alocar na carteira (nosso treemap),
+  7 outra versão do mesmo slide (feita por outra pessoa, tema verde e dourado), 8 Com 5% de NCI, 9 Ibovespa, 10 Ganha em 5 de 6 anos,
+  11 Recomendação para o comitê. O slide de Contato saiu do deck. Ao mexer no deck, confira a lista de slides antes (há edição simultânea).
+
 ## Material de referência (`referencias/`, vindo da fase anterior do desafio)
 
 - `Market-Pulse-Q326-BR.pdf` (Hashdex, 43 p., dados até 30/09/2026) e `notas-market-pulse-q326.md` (pontos com página).
@@ -220,11 +229,12 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: gráfico da esquerda trocado pelo de ganho de Sharpe sobre a carteira original (novo zip do grupo).
 - 05/12/2026: slide "por que tirar do Ibovespa" (contribuição de risco antes e depois e custo de tirar de outra classe).
 - 05/12/2026: tabela de covariância com a carteira (antes e depois) no slide do Ibovespa; script `analise/contribuicao_risco.py`.
+- 05/12/2026: capa de transição "Como alocar na carteira" (treemap com 5 p.p. do Ibovespa no NCI), inserida como slide 6 do deck.
 
 ## Próximos passos possíveis
 
 - Decidir com o grupo entre dados em USD (CSV) ou R$ (PTAX) para a apresentação.
-- Definir a ordem dos slides prontos (panorama do setor, por que tirar do Ibovespa, Sharpe e drawdown) no deck final.
+- Escolher entre as duas versões do slide "Como alocar" (6 e 7 do deck) e apagar a outra.
 - Fazer os slides 1 (capa) e 2 (Bitcoin) e os seguintes no mesmo padrão, com dados até 31/07/2025.
 - Levar os gráficos do simulador e da análise de cenários para os slides.
 - Testar a sensibilidade a rebalanceamento trimestral nos cenários da `analise/`.
