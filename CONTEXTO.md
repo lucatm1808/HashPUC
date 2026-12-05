@@ -208,18 +208,26 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - **Deck:** `HASHPUC_APP_FINAL.pptx` no OneDrive (fora do repositório), template novo nas cores do Majuba (verde-escuro `#183D2E`,
   dourado `#C9A45C`, creme `#F6F2EA`, texto secundário `#5E6B62`), Calibri em tudo. Layouts de conteúdo "Conteúdo – estilo DI1"
   (título, subtítulo, navegação de seções, fontes) e "(2 gráficos)"; o slide "Elementos do template" tem as peças para copiar
-  (numeração de painel, cartão de KPI, chips, citação, cores). Em 05/12/2026: 1 capa, 2–3 divisórias de exemplo, 4–5 conteúdo
-  de exemplo, 6 **Fundamentos intactos**, 7 Elementos do template, 8 Obrigado. Há edição simultânea: liste os slides antes de mexer.
+  (numeração de painel, cartão de KPI, chips, citação, cores). Em 05/12/2026: 1 capa, 2–3 divisórias de exemplo, 4 **Fundamentos intactos**
+  (o grupo o pôs na posição 4), 5–6 conteúdo de exemplo, 7 Elementos do template, 8 Obrigado. Há edição simultânea: liste os
+  slides antes de mexer e confira se o grupo editou o slide à mão antes de substituí-lo (leve as edições para o gerador).
 - **Slide 4, Fundamentos intactos** (`apresentacao/etapa3/slide04_fundamentos_intactos.pptx`, com notas): "O preço caiu, mas os
-  fundamentos da tese seguem de pé". Quatro pilares, cada um com um número de 31/07/2025 → 10/10/2026 e um status:
-  - **Oferta escassa (intacta):** hashrate (média de 7 dias) 895 → 988 EH/s (+10%) com o BTC de US$ 117,8 mil para US$ 82,6 mil
+  fundamentos da tese seguem de pé". Quatro pilares, cada um com um número de 31/07/2025 → 10/10/2026 e o status "Avançou"
+  (o grupo trocou o de Oferta escassa, que era "Intacta"); faixa de baixo: "nenhum dos quatro pilares piorou":
+  - **Oferta escassa:** hashrate (média de 7 dias) 895 → 988 EH/s (+10%) com o BTC de US$ 117,8 mil para US$ 82,6 mil
     (−30%); 19,90 → 20,10 mi de BTC emitidos (o 20º milhão saiu em mar/2026); emissão de 0,8% ao ano, 0,4% depois de 2028.
     Fonte: blockchain.com. O hashrate chegou a 826 EH/s no fim de jan/2026.
-  - **Adoção (avançou):** a Vanguard liberou ETFs de cripto para 50 mi de clientes (02/12/2025); o Bank of America passou a
-    recomendar 1% a 4% em cripto (05/01/2026). Os 2,8% do Majuba estão nessa faixa.
-  - **Reserva de valor (em teste):** a correlação de 90 dias do BTC com o ouro foi de 0,03 para 0,54 e passou a do Nasdaq 100
-    (0,40) desde ago/2026 (dados do deck do Hashathon; Market Pulse p. 14). Governos guardam ~598 mil BTC (p. 22). Ponto de
-    atenção, dito no slide: o ouro subiu 27% (US$ 3.291 → 4.194) e o BTC foi de 10% para 5,7% do valor do ouro.
+  - **Adoção:** fluxo líquido acumulado dos ETFs spot de BTC nos EUA de US$ 55,0 bi para US$ 57,2 bi (+US$ 2,2 bi com o BTC −30%);
+    no fundo do preço (30/06/2026) o acumulado estava em US$ 51,2 bi, só 7% abaixo do de jul/2025, com o BTC 49% abaixo
+    (pico do fluxo: US$ 62,7 bi em 09/10/2025). Série do gráfico do deck do Hashathon (p. 6 de `referencias/case-fase1-hashathon.pdf`);
+    o SoSoValue dava ~US$ 57,6 bi no início de out/2026. Também: Vanguard liberou ETFs de cripto para 50 mi de clientes
+    (02/12/2025) e o Bank of America passou a recomendar 1% a 4% (05/01/2026); os 2,8% do Majuba estão nessa faixa.
+  - **Reserva de Valor:** BTC do governo dos EUA ~198 mil → ~328 mil: o DOJ apreendeu 127.271 BTC do Prince Group (14/10/2025)
+    e, pela ordem executiva de mar/2025 (Reserva Estratégica de Bitcoin), o BTC apreendido é guardado, não leiloado. Governos
+    somam ~598 mil BTC (set/2026; Market Pulse p. 22), +80% desde 2020; EUA, China e Reino Unido não reduziram na queda.
+    Novos compradores: Texas (US$ 5 mi em IBIT, 20/11/2025) e banco central tcheco (carteira de teste de US$ 1 mi, 13/11/2025).
+    A correlação com o ouro saiu do slide (pedido do grupo). Pergunta provável do conselho, nas notas: o ouro subiu 27%
+    (US$ 3.291 → 4.194) e o BTC foi de 10% para 5,7% do valor do ouro.
   - **Regulação (avançou):** SEC e CFTC classificaram BTC e ETH como commodities digitais (17/03/2026); regras do BC (Resoluções
     519 a 521) em vigor desde 02/02/2026; regra geral da SEC para ETFs de cripto (17/09/2025). Pendente: CLARITY adiado no
     plenário do Senado (49 de 60 votos em 15/09/2026; recomeça do zero se não passar até jan/2027).
@@ -235,8 +243,9 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   Os mais úteis para nós: **p. 33** (5% em NCI elevou o retorno em todas as janelas de 3 anos, +3,7 p.p. a.a. em média),
   **p. 34** (esperar o "momento certo" valeu a pena em só 52%, 40% e 12% dos casos para 1 mês, 6 meses e 2 anos),
   **p. 31** (NCI: 9 ativos, 87% do mercado investível, BTC 66%), p. 23 (duração das fases de baixa) e p. 25–28 (riscos).
-- `case-fase1-hashathon.pdf`: o deck que o grupo entregou na fase 1 (indústria cripto, tese BTC como reserva de valor
-  de consenso, stablecoins e RWAs). Bom para ideias e estrutura; os números vão até nov/2026 e precisam ser refeitos até 31/07/2025.
+- `case-fase1-hashathon.pdf`: o deck que o grupo entregou na fase 1 (versão final de 22/11/2026; indústria cripto, tese BTC como
+  reserva de valor de consenso, stablecoins e RWAs). O texto de cada página está em `case-fase1-hashathon.md` (leia este, gasta
+  menos), e o enunciado da fase 1 em `enunciado-fase1-hashathon.md`. Os números vão até nov/2026: na etapa 3, use só até 10/10/2026.
 - `estudo-btc-reserva/`: estudo de 20/11/2026 sobre o BTC como reserva de valor (argumentos a favor e contra checados,
   autores, transcrições de 4 vídeos). Conclusão: "ativo de reserva em formação", ainda não reserva estabelecida (caiu junto
   com a bolsa em 2022–2026). Serve para o slide de riscos e para a conversa com o Marcelo: oferta fixa, adoção institucional
@@ -277,12 +286,17 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: capa de transição "Como alocar na carteira" (treemap com 5 p.p. do Ibovespa no NCI), inserida como slide 6 do deck.
 - 05/12/2026: início da etapa 3 (data de corte 10/10/2026): slide 4 "Fundamentos intactos" no template novo, inserido no
   `HASHPUC_APP_FINAL` (posição 6, antes de "Elementos do template").
+- 05/12/2026: slide 4 revisado a pedido do grupo: Adoção mostra o fluxo dos ETFs (não só a Vanguard) e Reserva de Valor mostra os
+  governos guardando BTC (saiu a correlação com o ouro); trocado no deck na posição 4. Texto do deck e do enunciado da fase 1 em
+  `referencias/` (.md) e PDF do deck atualizado para a versão final.
 
 ## Próximos passos possíveis
 
 - Etapa 3: fazer os slides 1–3 e 5–9 do plano do Rodrigo, com dados até 10/10/2026 (pendências dele: catalisadores da queda,
   Strategy e fluxo dos ETFs, long term holders, ciclos anteriores, regra de rebalanceamento e cenário de estresse).
-- Etapa 3: combinar os nomes das seções da navegação e pôr o slide 4 na posição final quando o deck tiver os demais.
+- Etapa 3: combinar os nomes das seções da navegação.
+- Etapa 3: o fluxo dos ETFs já está no slide 4; no slide 5 (Instituições não saíram), focar na Strategy (628.791 BTC em
+  31/07/2025 → 847.666 em 30/09/2026, com vendas pequenas no 3º tri) e mostrar o fluxo dos ETFs só como gráfico no tempo, sem repetir números.
 
 - Decidir com o grupo entre dados em USD (CSV) ou R$ (PTAX) para a apresentação.
 - Fazer os slides 1 (capa) e 2 (Bitcoin) e os seguintes no mesmo padrão, com dados até 31/07/2025.
