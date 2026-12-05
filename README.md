@@ -25,7 +25,8 @@ e acesse http://localhost:8765. Para regerar os dados a partir de `precos.csv`: 
 | `scripts/gerar_dados.py` | Gera `simulador/dados.js` |
 | `dados/ptax_usdbrl.csv` | Câmbio PTAX (Banco Central) para converter NCI e MSCI World em R$ |
 | `analise/simulacao_cenarios_nci.xlsx` | 53.018 cenários com até 5% de NCI e a alocação recomendada |
-| `analise/*.py` | Scripts que geram a planilha (`cenarios_nci.py` e depois `gerar_planilha.py`) |
+| `analise/filtros_cenarios_nci.xlsx` | Os cenários filtrados por Sharpe, retorno, volatilidade, drawdown e equilíbrio, com correlação |
+| `analise/*.py` | Scripts que geram a planilha (`cenarios_nci.py`, depois `gerar_planilha.py` e `filtrar_cenarios.py`) |
 | `referencias/` | Market Pulse T3'26 da Hashdex e estudo sobre BTC como reserva de valor (fase anterior) |
 | `Hashdex_Template.pptx` | Template de slides no padrão visual da Hashdex |
 | `CONTEXTO.md` | Contexto completo para o grupo e para agentes de IA |

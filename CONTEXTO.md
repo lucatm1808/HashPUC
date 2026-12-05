@@ -108,6 +108,9 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   - `analise/gerar_planilha.py`: gera `analise/simulacao_cenarios_nci.xlsx` (abas Resumo, Por nível de NCI,
     Efeito por ativo, Todos os cenários, Metodologia). Os Δ vs original são fórmulas; depois de gerar, abra no
     Excel e salve (ou recalcule) para gravar os valores.
+  - `analise/filtrar_cenarios.py`: gera `analise/filtros_cenarios_nci.xlsx`, com os 25 melhores por aumento de Sharpe,
+    aumento de retorno, queda de volatilidade e melhora do drawdown, a fronteira eficiente (retorno × volatilidade ×
+    drawdown, 40 cenários) ordenada por um índice que inclui correlação, e as matrizes de correlação das classes (~1 min).
 - **Índice de equilíbrio (0 a 1):** média de 10 critérios normalizados entre o pior e o melhor cenário: Sharpe,
   Sortino, Calmar, Sharpe 2022–2025, Sharpe em R$ (retorno ajustado ao risco) e volatilidade, máx. drawdown,
   pior janela de 12 meses, drawdown de 2022, drawdown em R$ (risco puro).
@@ -127,6 +130,11 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   (inverno cripto). Na janela 2022–2025, o melhor Sharpe vem de tirar de Commodities e IFIX.
 - **Janelas de 3 anos** (642, uma começando em cada dia útil): a recomendada rendeu mais que a original em **todas**
   (média +2,1 p.p. a.a.; pior caso +0,1 p.p.). Mesmo teste do Market Pulse da Hashdex (p. 33), que achou +3,7 p.p. com outra carteira.
+- **Filtros e correlação** (`filtros_cenarios_nci.xlsx`): 5% do Ibovespa lidera Sharpe, drawdown e equilíbrio. Maior retorno
+  vem de 1 Ibov + 4 IFIX (10,95% a.a.), mas com volatilidade de 9,00% e drawdown de −19,84%. Só 4 cenários baixam a volatilidade
+  (até 1% de NCI do Ibovespa) e só 64 melhoram o drawdown. O NCI tem correlação diária de 0,25 com o Ibovespa: na recomendada,
+  a correlação da carteira com o Ibovespa cai de 0,95 para 0,85 e a razão de diversificação sobe de 1,29 para 1,45; em
+  compensação, os 5% de NCI respondem por 24% da variância da carteira.
   **Viés do período:** 2020–2025 teve forte alta de cripto e Ibovespa fraco; discutir isso na apresentação.
 
 ## Material de referência (`referencias/`, vindo da fase anterior do desafio)
@@ -166,6 +174,7 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: simulação completa de 53.018 cenários com até 5% de NCI tirado dos ativos de risco; planilha em `analise/`.
 - 05/12/2026: material da fase anterior revisado: `referencias/` mantida, `tools/` removida; teste de janelas de 3 anos
   (como no Market Pulse da Hashdex) adicionado à planilha.
+- 05/12/2026: planilha de filtros (Sharpe, retorno, volatilidade, drawdown, fronteira eficiente) com correlação.
 
 ## Próximos passos possíveis
 
