@@ -111,6 +111,8 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   - `analise/gerar_planilha.py`: gera `analise/simulacao_cenarios_nci.xlsx` (abas Resumo, Por nível de NCI,
     Efeito por ativo, Todos os cenários, Metodologia). Os Δ vs original são fórmulas; depois de gerar, abra no
     Excel e salve (ou recalcule) para gravar os valores.
+  - `analise/contribuicao_risco.py`: imprime a matriz de covariância das classes (%² ao ano) e, para a carteira de hoje e
+    a com 5% de NCI do Ibovespa, a covariância de cada classe com a carteira, a variância e a contribuição de risco.
   - `analise/filtrar_cenarios.py`: gera `analise/filtros_cenarios_nci.xlsx`, com os 25 melhores por aumento de Sharpe,
     aumento de retorno, queda de volatilidade e melhora do drawdown, a fronteira eficiente (retorno × volatilidade ×
     drawdown, 40 cenários) ordenada por um índice que inclui correlação, e as matrizes de correlação das classes (~1 min).
@@ -168,6 +170,10 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   (base: 5% só do Ibovespa, Sharpe 0,20). Contribuição de risco = peso × covariância com a carteira ÷ variância da carteira,
   com a covariância dos retornos diários e pesos fixos (vol. 8,2% hoje e 8,6% com NCI; na simulação com rebalanceamento
   mensal, 7,9% e 8,4%). Correlações do Ibovespa nas notas: 0,77 com IHFA, 0,63 com MSCI World, 0,61 com IMA-B, 0,25 com NCI.
+  Embaixo do gráfico, tabela com a covariância de cada classe com a carteira (%² ao ano, de `analise/contribuicao_risco.py`),
+  hoje → com 5% de NCI: Ibovespa 194,2 → 182,9; NCI 160,9 → 340,5; MSCI World 117,6 → 126,0; IMA-B 41,4 → 38,3;
+  variância da carteira 67,7 → 74,0. Ponto principal: mesmo fora da carteira, a covariância do NCI com ela (160,9) é menor
+  que a do Ibovespa (194,2); por isso o primeiro p.p. trocado não aumenta o risco (vol. 8,23% → 8,21% com pesos fixos).
 
 ## Material de referência (`referencias/`, vindo da fase anterior do desafio)
 
@@ -213,6 +219,7 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: slide com os gráficos de Sharpe e drawdown dos 53 mil cenários.
 - 05/12/2026: gráfico da esquerda trocado pelo de ganho de Sharpe sobre a carteira original (novo zip do grupo).
 - 05/12/2026: slide "por que tirar do Ibovespa" (contribuição de risco antes e depois e custo de tirar de outra classe).
+- 05/12/2026: tabela de covariância com a carteira (antes e depois) no slide do Ibovespa; script `analise/contribuicao_risco.py`.
 
 ## Próximos passos possíveis
 
