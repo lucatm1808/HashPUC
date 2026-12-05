@@ -208,16 +208,27 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - **Deck:** `HASHPUC_APP_FINAL.pptx` no OneDrive (fora do repositório), template novo nas cores do Majuba (verde-escuro `#183D2E`,
   dourado `#C9A45C`, creme `#F6F2EA`, texto secundário `#5E6B62`), Calibri em tudo. Layouts de conteúdo "Conteúdo – estilo DI1"
   (título, subtítulo, navegação de seções, fontes) e "(2 gráficos)"; o slide "Elementos do template" tem as peças para copiar
-  (numeração de painel, cartão de KPI, chips, citação, cores). Em 05/12/2026: 1 capa, 2 **Impacto na carteira** (Rodrigo), 3 **Três fases**
-  (Rodrigo), 4 **Fundamentos intactos**, 5 **Instituições não saíram**, 6 **Long term holders** (Rodrigo), 7 conteúdo de exemplo, 8 Risco sob
-  controle, 9 "Já aconteceu antes, a tendência permanece", 10 "Se a alocação tivesse ocorrido antes, como performaria?", 11 Elementos do
-  template, 12 Recomendação, 13 Obrigado e, **temporariamente**, 14–16 as cópias originais das páginas do Rodrigo (para o grupo conferir;
-  apagar depois). Há edição simultânea: liste os slides antes de mexer e confira se o grupo editou o slide à mão antes de substituí-lo
-  (leve as edições para o gerador).
+  (numeração de painel, cartão de KPI, chips, citação, cores; o grupo apagou esse slide do deck). Ordem no fim de 05/12/2026, 13 slides:
+  1 capa, 2 Sumário, 3 **Impacto na carteira** (Rodrigo), 4 **Três fases** (Rodrigo), 5 **Fundamentos intactos**, 6 **Instituições não
+  saíram**, 7 **Long term holders** (Rodrigo), 8 "Já aconteceu antes, a tendência permanece" (ciclos e volatilidade), 9 Recomendação,
+  10 "Mesmo comprando no pico, rebalancear depois da queda compensou", 11 "Em 48 datas de compra, o trimestral teve o melhor resultado
+  médio", 12 "Se alocação tivesse ocorrido anteriormente, como performaria?" (em construção pelo grupo) e 13 Obrigado. As cópias originais
+  do Rodrigo e o slide "Risco sob controle" saíram. Há edição simultânea: liste os slides antes de mexer, ache o slide pelo título (as
+  posições mudam o tempo todo) e confira se o grupo editou o slide à mão antes de substituí-lo (leve as edições para o gerador).
 - **Revisão de texto para a entrega (05/12/2026, feita direto no deck):** fontes só com os nomes das entidades, sem datas nem
   parênteses (ex.: "Fontes: blockchain.com, SoSoValue, Hashdex, SEC e BCB."); textos longos viraram uma frase; frases terminam com
   ponto (títulos, títulos de painel e legendas de gráfico ficam sem ponto). Os .pptx de `apresentacao/etapa3/` têm o texto de antes
   dessa revisão: o texto final está no deck.
+- **Faixas verdes do slide "Já aconteceu antes"** (ao lado dos hexágonos, 05/12/2026): "O HASH11 repetiu os ciclos do Bitcoin e,
+  historicamente, se recuperou das quedas." (o grupo acrescentou "Dessa vez não é nada diferente.") e "O mercado está amadurecendo:
+  a volatilidade caiu de 98% para 38% e a queda atual é menor que a de 2022, como a tese indicava."
+- **Limpeza de marcas de texto gerado (05/12/2026, direto no deck):** sem "→" nem "·" no texto corrido (só ficaram as setas dos cartões
+  de KPI do slide de fundamentos e as que o grupo pôs no slide 12); sinal de menos "−", meia-risca "–" e travessão "—" trocados por hífen
+  em todo o deck (inclusive tabelas e notas, pelo Substituir do PowerPoint); legendas de gráfico sem datas ("base 100 na estreia",
+  "Capitalização de mercado do Bitcoin (US$ tri)"); títulos em caixa de frase ("Do topo à volatilidade: 14 meses de cripto em três
+  fases"); legendas dos 14 eventos reescritas sem ponto e vírgula; frases mecânicas trocadas ("das 48 datas entre as 3 melhores, mais
+  que as outras"). As datas dos eventos e dos picos de compra ficaram, porque são conteúdo. A nota de método do slide 11 ("Média das
+  48 simulações, sem custos…") saiu do lugar das fontes.
 - **Páginas do Rodrigo** (`Hashaton_rodrigo_desafio2.pptx`, na raiz, 16 páginas no template da Hashdex): as páginas 13, 15 e 16 foram
   levadas para o nosso template **sem mudar conteúdo** (texto, notas e dados dos gráficos idênticos; as partes do gráfico e a planilha
   embutida foram copiadas, só com cores do Majuba e Calibri). Saíram só as marcas do template dele (faixa "Hashdex Nasdaq CME Crypto
@@ -334,10 +345,14 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: páginas 13, 15 e 16 do Rodrigo levadas para o template do Majuba sem mudar conteúdo (posições 2, 3 e 6 do deck) e
   cópias originais no fim do deck para conferência.
 - 05/12/2026: revisão de texto do deck para a entrega: fontes enxutas e sem datas, textos longos em uma frase, pontuação final.
+- 05/12/2026: textos nas faixas verdes do slide "Já aconteceu antes" (o padrão se manteve; a volatilidade caiu, como a tese dizia).
+- 05/12/2026: limpeza de marcas de texto gerado no deck (setas, pontos médios, travessões, sinais de menos, datas em legendas,
+  frases mecânicas).
 
 ## Próximos passos possíveis
 
-- Etapa 3: depois que o grupo conferir, apagar do deck as cópias originais das páginas do Rodrigo (slides 14–16).
+- Etapa 3: terminar o slide 12 ("Se alocação tivesse ocorrido anteriormente", falta o "a" no título e o "?%" de dez/24) e decidir se as
+  notas do apresentador ficam no arquivo entregue (as do slide de fundamentos têm roteiro e detalhes para perguntas).
 - Etapa 3: fazer os slides 1–3 e 6–9 do plano do Rodrigo, com dados até 10/10/2026 (pendências dele: catalisadores da queda,
   long term holders, ciclos anteriores, regra de rebalanceamento e cenário de estresse).
 - Etapa 3: combinar os nomes das seções da navegação.
