@@ -93,6 +93,19 @@ def anuais(ids, R):
     return anos, out
 
 
+JANELA = 756  # 3 anos de dias úteis
+
+
+def janelas3(ids, R):
+    """Retorno a.a. em cada janela de 3 anos (entrada em cada dia útil). Retorna {id: array}."""
+    datas, P = m.carregar()
+    por_id = {r["id"]: r for r in R}
+    W = np.array([[por_id[i]["w_" + k] / 100 for k in m.COLS] for i in ids])
+    V = m.simular(W, P, datas)
+    r3 = (V[:, JANELA:] / V[:, :-JANELA]) ** (m.DU / JANELA) - 1
+    return dict(zip(ids, r3))
+
+
 def main():
     global ws_
     R = ler()
@@ -111,6 +124,9 @@ def main():
         ("Proporcional entre os ativos de risco", next(r for r in R if r["nci"] == 5 and [r["tira_" + k] for k in RISCO] == [1.75, 1.0, 0.5, 0.5, 1.25])),
     ]
     anos, ret_ano = anuais([base["id"]] + [r["id"] for _, r in dest], R)
+    j3 = janelas3([base["id"]] + [r["id"] for _, r in dest], R)
+    n_j3 = len(j3[base["id"]])
+    d_rec = j3[dest[0][1]["id"]] - j3[base["id"]]
 
     wb = Workbook(write_only=True)
     wb.calculation.fullCalcOnLoad = True
@@ -168,6 +184,14 @@ def main():
         ("Retorno a.a. com NCI/MSCI em R$", "maior", "brl_cagr", PCT, DPP), ("Sharpe com NCI/MSCI em R$", "maior", "brl_sharpe", NUM, DNUM),
         ("Drawdown máx. com NCI/MSCI em R$", "maior", "brl_mdd", PCT, DPP)]:
         linha(rot, ms, k, fmt, dfmt)
+    secao(f"Janelas de 3 anos ({n_j3} janelas, uma começando em cada dia útil)")
+    linha("Retorno a.a. médio nas janelas", "maior", None, PCT, DPP, getter=lambda r: float(j3[r["id"]].mean()))
+    linha("Pior janela de 3 anos (retorno a.a.)", "maior", None, PCT, DPP, getter=lambda r: float(j3[r["id"]].min()))
+    row += 1
+    cells = [c("Janelas em que rendeu mais que a original"), c("maior", FS), c("—", F, fill=ORIG)]
+    for j, (_, r) in enumerate(dest):
+        cells += [c(float((j3[r["id"]] > j3[base["id"]]).mean()), F, PCT, fill=REC if j == 0 else None), c("")]
+    ws.append(cells)
     secao("Retorno por ano")
     ids = [base["id"]] + [r["id"] for _, r in dest]
     for a in anos:
@@ -185,6 +209,9 @@ def main():
         "3. A recomendada ganha da carteira original em 5 dos 6 anos; o custo aparece em 2022 (inverno cripto), quando renderia bem menos e o drawdown do ano seria maior.",
         "4. Se o comitê não quiser reduzir tanto o Ibovespa, dividir a fonte com MSCI World entrega quase o mesmo resultado (ver colunas de alternativas).",
         "5. Para quem quer começar sem aumentar o risco: 1% de NCI tirado do Ibovespa mantém a volatilidade igual à original e ainda sobe o retorno.",
+        f"6. Em {100 * (d_rec > 0).mean():.0f}% das {n_j3} janelas de 3 anos a recomendada rendeu mais que a original (em média {f'{100 * d_rec.mean():+.1f}'.replace('.', ',')} p.p. a.a.; "
+        f"no pior caso {f'{100 * d_rec.min():+.1f}'.replace('.', ',')} p.p.). A Hashdex chega a conclusão parecida com outra carteira e outro período: 5% em NCI elevou o retorno "
+        "em todas as janelas de 3 anos, +3,7 p.p. a.a. em média (Market Pulse T3'26, p. 33; em referencias/).",
         "Atenção: o resultado depende do período 2020–2025, que teve forte alta de cripto e Ibovespa fraco. Rentabilidade passada não garante rentabilidade futura.",
     ]:
         ws.append([c(t, FB if t in ("Conclusões",) else F)])
@@ -298,6 +325,7 @@ def main():
          "Sortino usa só o desvio dos dias abaixo do CDI. Calmar = retorno anualizado ÷ |máximo drawdown|.", F),
         ("Pior janela de 12 meses = pior retorno em 252 dias úteis seguidos. VaR 95% diário = 5º percentil dos retornos diários.", F),
         ("Robustez: Sharpe 2022–2025 (janela que começa no inverno cripto), retorno e drawdown só de 2022, e as métricas com NCI/MSCI World convertidos para R$.", F),
+        ("Janelas de 3 anos: retorno anualizado de cada período de 756 dias úteis seguidos, com entrada em cada dia útil (mesmo teste do Market Pulse T3'26 da Hashdex, p. 33).", F),
         ("Índice de equilíbrio", FB),
         ("Média de 10 critérios, cada um normalizado de 0 (pior cenário testado) a 1 (melhor). Metade mede retorno ajustado ao risco "
          "(Sharpe, Sortino, Calmar, Sharpe 2022–2025, Sharpe em R$) e metade mede risco puro (volatilidade, máximo drawdown, pior janela de 12 meses, "

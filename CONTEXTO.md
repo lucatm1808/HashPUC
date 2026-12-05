@@ -125,7 +125,24 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
   mais caro do período (vol. ~25% a.a. para ~2,4% a.a. de retorno): trocar Ibovespa por NCI sobe o retorno sem
   quase mudar a volatilidade nem o drawdown. A recomendada ganha da original em 5 de 6 anos; perde em 2022
   (inverno cripto). Na janela 2022–2025, o melhor Sharpe vem de tirar de Commodities e IFIX.
+- **Janelas de 3 anos** (642, uma começando em cada dia útil): a recomendada rendeu mais que a original em **todas**
+  (média +2,1 p.p. a.a.; pior caso +0,1 p.p.). Mesmo teste do Market Pulse da Hashdex (p. 33), que achou +3,7 p.p. com outra carteira.
   **Viés do período:** 2020–2025 teve forte alta de cripto e Ibovespa fraco; discutir isso na apresentação.
+
+## Material de referência (`referencias/`, vindo da fase anterior do desafio)
+
+- `Market-Pulse-Q326-BR.pdf` (Hashdex, 43 p., dados até 30/09/2026) e `notas-market-pulse-q326.md` (pontos com página).
+  Os mais úteis para nós: **p. 33** (5% em NCI elevou o retorno em todas as janelas de 3 anos, +3,7 p.p. a.a. em média),
+  **p. 34** (esperar o "momento certo" valeu a pena em só 52%, 40% e 12% dos casos para 1 mês, 6 meses e 2 anos),
+  **p. 31** (NCI: 9 ativos, 87% do mercado investível, BTC 66%), p. 23 (duração das fases de baixa) e p. 25–28 (riscos).
+- `estudo-btc-reserva/`: estudo de 20/11/2026 sobre o BTC como reserva de valor (argumentos a favor e contra checados,
+  autores, transcrições de 4 vídeos). Conclusão: "ativo de reserva em formação", ainda não reserva estabelecida (caiu junto
+  com a bolsa em 2022–2026). Serve para o slide de riscos e para a conversa com o Marcelo: oferta fixa, adoção institucional
+  e volatilidade em queda a favor; orçamento de segurança pós-2028, risco quântico e concentração contra. Lembra também o
+  **conflito de interesse** (a Hashdex patrocina o desafio) e o **viés do ponto de partida** nos retornos.
+- Esses arquivos citam `deck/`, `slides/` e `fontes.yaml` da fase anterior, que não estão neste repositório. A pasta `tools/`
+  (pipeline de slides da fase anterior, para PowerPoint no Windows) foi removida em 05/12/2026; se precisar, ela está no
+  histórico do git (commit `f772dfb`).
 
 ## Outros entregáveis
 
@@ -147,6 +164,8 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - 05/12/2026: simulador próprio (carteira Majuba + NCI), arquivo de contexto e repositório no GitHub (privado).
 - 05/12/2026: NCI virou uma classe editável da carteira simulada (padrão 0%); o grupo escolhe de onde tirar.
 - 05/12/2026: simulação completa de 53.018 cenários com até 5% de NCI tirado dos ativos de risco; planilha em `analise/`.
+- 05/12/2026: material da fase anterior revisado: `referencias/` mantida, `tools/` removida; teste de janelas de 3 anos
+  (como no Market Pulse da Hashdex) adicionado à planilha.
 
 ## Próximos passos possíveis
 
@@ -155,3 +174,4 @@ o viés do período (teste também janelas como 2022–2025, que pegam o inverno
 - Testar a sensibilidade a rebalanceamento trimestral nos cenários da `analise/`.
 - Decidir com o grupo entre a recomendada (5% do Ibovespa) e uma versão de fonte dividida (Ibovespa + MSCI World),
   e levar a comparação com a carteira original para os slides.
+- Usar o Market Pulse (p. 33 e 34) e o estudo de reserva de valor nos slides de tese e de riscos.

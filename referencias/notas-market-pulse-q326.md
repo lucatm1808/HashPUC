@@ -2,7 +2,7 @@
 
 Arquivo: `referencias/Market-Pulse-Q326-BR.pdf` (43 págs., título interno "2026-10-15 [BR] Market Pulse Q3"; dados até 30/09/2026).
 Material da própria Hashdex (gestora do NCI): usar como fonte de ideias e números com citação; os gráficos são imagens
-(números só pelo texto). Número que for para o slide precisa de registro em `fontes.yaml` com a página.
+(números só pelo texto). Número que for para o slide precisa citar a página.
 
 ## Pontos úteis (página)
 
@@ -23,3 +23,10 @@ Material da própria Hashdex (gestora do NCI): usar como fonte de ideias e núme
 - NCI: 9 ativos, 87% do mercado investível; BTC de 45% (mín. 2021) para 66% do índice (p. 31). HYPE entrou em 01/09
   com 3,39% (p. 40). Simulação: 5% em NCI elevou o retorno em todas as janelas de 3 anos, +3,7 p.p. ao ano em média (p. 33);
   esperar o "momento certo" valeu a pena em 52% (1 mês), 40% (6 meses) e 12% (2 anos) dos casos (p. 34).
+
+## Ligação com a nossa análise (05/12/2026)
+
+- O teste da p. 33 foi repetido na carteira do Majuba (`analise/`): com 5% de NCI tirado do Ibovespa, a carteira rendeu mais que
+  a original em 100% das 642 janelas de 3 anos (média +2,1 p.p. a.a.; pior caso +0,1 p.p.). A Hashdex usa outra carteira
+  (CDI 55%, IMA-B 13%, IHFA 11%, Ibovespa 12,5%, IRF-M 1+ 5%, S&P 500 em R$ 3,5%), NCI proporcional à renda variável,
+  rebalanceamento trimestral e dados de 2018 a set/2026.
