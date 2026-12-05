@@ -1,0 +1,27 @@
+# HashPUC: desafio Hashdex
+
+Projeto do grupo da PUC para o desafio da Hashdex: avaliar a inclusão do **NCI (Nasdaq CME Crypto Index)**
+na carteira do cliente fictício **Majuba Family Office**.
+
+**Comece por [`CONTEXTO.md`](CONTEXTO.md)**: cliente, dados, premissas e decisões.
+
+## Simulador
+
+Abra `simulador/index.html` no navegador, ou rode:
+
+```bash
+python3 -m http.server 8765 --directory simulador
+```
+
+e acesse http://localhost:8765. Para regerar os dados a partir de `precos.csv`: `python3 scripts/gerar_dados.py`.
+
+## Arquivos
+
+| Caminho | O que é |
+|---|---|
+| `precos.csv` | Preços diários dos índices (fornecido pelo desafio) |
+| `majuba-family-office.html` | Página do cliente com a alocação atual (fornecida) |
+| `simulador/` | Simulador da carteira Majuba + NCI |
+| `scripts/gerar_dados.py` | Gera `simulador/dados.js` |
+| `dados/ptax_usdbrl.csv` | Câmbio PTAX (Banco Central) para converter NCI e MSCI World em R$ |
+| `CONTEXTO.md` | Contexto completo para o grupo e para agentes de IA |

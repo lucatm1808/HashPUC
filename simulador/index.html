@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador NCI · Majuba</title>
+<style>
+  :root { --bg:#08140f; --card:#0e1f17; --card2:#132a1f; --ink:#efe9dc; --mut:#a9b4a6; --gold:#c9a45c; --moss:#4f7a5c;
+    --line:#1f3328; --nci:#4d98f1; --pos:#6fcf97; --neg:#e57373;
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif; --sans:"Segoe UI",system-ui,-apple-system,sans-serif; color-scheme:dark; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:14px/1.45 var(--sans); }
+  header { padding:22px clamp(16px,3vw,36px) 14px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px 30px; align-items:end; justify-content:space-between; }
+  h1 { font:500 28px/1.1 var(--serif); }
+  h1 small { display:block; font:12px var(--sans); letter-spacing:.28em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .client { color:var(--mut); font-size:13px; text-align:right; }
+  .client b { color:var(--ink); font-weight:600; }
+  .wrap { display:grid; grid-template-columns:320px minmax(0,1fr); gap:18px; padding:18px clamp(16px,3vw,36px) 40px; }
+  @media (max-width:980px) { .wrap { grid-template-columns:minmax(0,1fr); } .client { text-align:left; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  aside .card + .card, main .card + .card { margin-top:16px; }
+  h2 { font:500 19px var(--serif); margin-bottom:10px; }
+  h3 { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin:14px 0 8px; font-weight:600; }
+  .hint { color:var(--mut); font-size:12px; }
+  .row { display:grid; grid-template-columns:1fr 66px; gap:8px; align-items:center; margin:5px 0; }
+  .row label { font-size:13px; }
+  input[type=number], input[type=date], select { width:100%; background:var(--card2); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:5px 7px; font:inherit; }
+  input[type=number] { text-align:right; }
+  input[type=range] { width:100%; accent-color:var(--nci); }
+  .sum { display:flex; justify-content:space-between; border-top:1px solid var(--line); margin-top:8px; padding-top:8px; font-size:13px; }
+  .bad { color:var(--neg); }
+  .nci-box { background:var(--card2); border-radius:8px; padding:12px; margin-top:6px; }
+  .nci-val { font:600 30px var(--serif); color:var(--nci); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .chk { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; }
+  .chk label { display:flex; gap:5px; align-items:center; cursor:pointer; }
+  button { font:inherit; color:var(--ink); background:none; border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; }
+  button:hover { border-color:var(--gold); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .kpi { background:var(--card2); border-radius:8px; padding:10px 12px; }
+  .kpi span { font-size:11px; color:var(--mut); text-transform:uppercase; letter-spacing:.08em; }
+  .kpi strong { display:block; font:600 22px var(--serif); margin-top:2px; }
+  .kpi em { font-style:normal; font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  th, td { padding:6px 8px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--mut); font-weight:500; font-size:12px; }
+  .tbl { overflow-x:auto; }
+  tr.sel td { background:rgba(77,152,241,.14); }
+  tr.best td:first-child::after { content:" ★"; color:var(--gold); }
+  #sweep tbody tr { cursor:pointer; }
+  #sweep tbody tr:hover td { background:rgba(201,164,92,.08); }
+  .pos { color:var(--pos); } .neg { color:var(--neg); }
+  .chart { position:relative; height:300px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+  .head h2 { margin:0; }
+  .head select { width:auto; }
+  footer { color:var(--mut); font-size:12px; padding:0 clamp(16px,3vw,36px) 30px; max-width:1100px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><small>Majuba Family Office · Desafio Hashdex</small>Simulador de alocação em NCI</h1>
+  <div class="client"><b>Majuba Patrimônio Multimercado</b> · R$ 2,0 bi · posição em 31/07/2025<br>
+    Cliente: <b>Marcelo Sampaio</b>, 45 anos, empreendedor do mercado financeiro (RJ), horizonte de décadas</div>
+</header>
+
+<div class="wrap">
+<aside>
+  <div class="card">
+    <h2>Carteira atual</h2>
+    <p class="hint">Pesos do fundo Majuba (editáveis). Devem somar 100%.</p>
+    <div id="base"></div>
+    <div class="sum"><span>Total</span><b id="baseSum">100%</b></div>
+    <button id="reset" style="margin-top:8px">Restaurar carteira Majuba</button>
+  </div>
+
+  <div class="card">
+    <h2>Alocação em NCI</h2>
+    <div class="nci-box">
+      <div class="nci-val"><span id="nciLbl">5</span>%</div>
+      <input type="range" id="nci" min="0" max="30" step="0.5" value="5" aria-label="Percentual em NCI">
+      <div class="hint">Nasdaq CME Crypto Index (base do HASH11)</div>
+    </div>
+    <h3>De onde sai o NCI</h3>
+    <select id="fonte"></select>
+    <h3>Período</h3>
+    <div class="grid2"><input type="date" id="ini" aria-label="Início"><input type="date" id="fim" aria-label="Fim"></div>
+    <h3>Rebalanceamento</h3>
+    <select id="reb">
+      <option value="M">Mensal</option><option value="Q">Trimestral</option><option value="Y">Anual</option><option value="N">Sem rebalanceamento</option>
+    </select>
+    <h3>Moeda de NCI e MSCI World</h3>
+    <select id="moeda">
+      <option value="orig">Como no CSV do desafio (USD)</option>
+      <option value="brl">Convertidos para R$ (PTAX)</option>
+    </select>
+    <h3>Benchmarks no gráfico</h3>
+    <div class="chk" id="bench"></div>
+  </div>
+</aside>
+
+<main>
+  <div class="card">
+    <div class="head"><h2>Resumo: carteira atual × com <span class="nciTxt">5%</span> de NCI</h2><span class="hint" id="periodo"></span></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="tbl"><table id="stats"></table></div>
+  </div>
+
+  <div class="card">
+    <div class="head"><h2>Evolução de R$ 10.000</h2></div>
+    <div class="chart"><canvas id="cEvo"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="head"><h2>Retorno acima de…</h2>
+      <select id="ref" aria-label="Referência"></select></div>
+    <p class="hint" style="margin-bottom:6px">Diferença de retorno acumulado (pontos percentuais) entre a carteira com NCI e a referência escolhida.</p>
+    <div class="chart"><canvas id="cExc"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="head"><h2>Drawdown</h2></div>
+    <div class="chart" style="height:240px"><canvas id="cDD"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="head"><h2>Sensibilidade ao % de NCI</h2><span class="hint">Clique numa linha para aplicar. ★ = maior Sharpe.</span></div>
+    <div class="chart" style="height:260px"><canvas id="cSw"></canvas></div>
+    <div class="tbl" style="margin-top:12px"><table id="sweep"></table></div>
+  </div>
+
+  <div class="card">
+    <div class="head"><h2>Retornos por período</h2></div>
+    <div class="tbl"><table id="per"></table></div>
+  </div>
+</main>
+</div>
+
+<footer>
+  Simulação teórica com índices de mercado, sem taxas, impostos ou custos de transação, no mesmo espírito do simulador da Hashdex.
+  Sharpe = (retorno anualizado − CDI anualizado) ÷ volatilidade anualizada, com 252 dias úteis. Dados: precos.csv do desafio (dias úteis com CDI; lacunas preenchidas com o último valor).
+  No CSV, NCI e MSCI World estão em dólar; a opção “Convertidos para R$” usa a PTAX do Banco Central (série SGS 1).
+  Rentabilidade passada não garante rentabilidade futura.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
