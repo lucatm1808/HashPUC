@@ -26,3 +26,4 @@ e acesse http://localhost:8765. Para regerar os dados a partir de `precos.csv`: 
 | `dados/ptax_usdbrl.csv` | Câmbio PTAX (Banco Central) para converter NCI e MSCI World em R$ |
 | `Hashdex_Template.pptx` | Template de slides no padrão visual da Hashdex |
 | `CONTEXTO.md` | Contexto completo para o grupo e para agentes de IA |
+| `AGENTS.md` / `CLAUDE.md` | Instruções curtas para agentes (apontam para o `CONTEXTO.md`) |
